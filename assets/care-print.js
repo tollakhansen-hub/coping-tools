@@ -41,6 +41,15 @@
     });
   });
 
+  // For print, put each title inside the same break-resistant block as its first paragraph.
+  resourceSections.forEach(section => {
+    const title = document.createElement('h2');
+    title.className = 'care-print-heading';
+    title.textContent = section.querySelector('summary').textContent.trim();
+    section.querySelector('.care-part').prepend(title);
+    section.classList.add('has-print-heading');
+  });
+
   const allDetails = Array.from(document.querySelectorAll('details'));
   let previousOpen = null;
   let chosenSection = null;

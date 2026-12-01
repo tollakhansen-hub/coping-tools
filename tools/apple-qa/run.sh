@@ -2,6 +2,13 @@
 set -uo pipefail
 out="$PWD/apple-qa-results"
 mkdir -p "$out/mac" "$out/ios"
+python3 -m http.server 8765 --bind 127.0.0.1 > "$out/server.log" 2>&1 &
+server=$!
+trap 'kill "$server" 2>/dev/null || true' EXIT
+for attempt in {1..10}; do
+  curl -fsS http://127.0.0.1:8765/sitemap.xml -o /dev/null && break
+  sleep 1
+done
 sw_vers
 xcodebuild -version
 xcrun simctl list devices available
@@ -51,19 +58,20 @@ if [ -n "$id" ]; then
 <key>CFBundleVersion</key><string>1</string>
 <key>CFBundleShortVersionString</key><string>1.0</string>
 <key>MinimumOSVersion</key><string>17.0</string>
+<key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/><key>NSAllowsArbitraryLoadsInWebContent</key><true/></dict>
 <key>UIDeviceFamily</key><array><integer>1</integer></array>
 <key>UILaunchScreen</key><dict/>
 </dict></plist>
 PLIST
   xcrun --sdk iphonesimulator swiftc -parse-as-library -sdk "$sdk" -target "$arch-apple-ios17.0-simulator" tools/apple-qa/probe.swift -o "$app/ApplePrint"
   codesign --force --sign - "$app"
-  xcrun simctl openurl "$id" https://coping.tools/es/body-wont-settle/
+  xcrun simctl openurl "$id" http://127.0.0.1:8765/es/body-wont-settle/
   sleep 7
   xcrun simctl io "$id" screenshot "$out/ios/mobile-safari.png"
   xcrun simctl install "$id" "$app"
   xcrun simctl launch "$id" tools.coping.PrintQA
   docs="$(xcrun simctl get_app_container "$id" tools.coping.PrintQA data)/Documents"
-  for try in {1..75}; do
+  for try in {1..110}; do
     [ -f "$docs/outcomes.txt" ] && break
     sleep 2
   done

@@ -1,5 +1,8 @@
 @media print {
-  @page { margin: 14mm; }
+  /* Let iOS use its printer margins when calculating and drawing pages. */
+  @supports not (-webkit-touch-callout: none) {
+    @page { margin: 14mm; }
+  }
   html, body { background: white !important; }
   body { min-height: 0; font: 10.5pt/1.35 Arial, Helvetica, sans-serif; }
   main, footer { padding: 8pt 0; }

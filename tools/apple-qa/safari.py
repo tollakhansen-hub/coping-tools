@@ -15,7 +15,7 @@ try:
     for prefix in ("","es/"):
         for route in ("body-wont-settle/","mind-wont-stop/","practical-support/","share/"):
             path=prefix+route
-            call("POST",base+"/url",{"url":"https://coping.tools/"+path})
+            call("POST",base+"/url",{"url":"http://127.0.0.1:8765/"+path})
             row=call("POST",base+"/execute/sync",{"script":"""
                 window.recordResourceAction = () => {};
                 let called = false;

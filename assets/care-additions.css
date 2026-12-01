@@ -11,6 +11,7 @@
 .care-preview .care-disclosure summary::after{content:'+';font-size:1.5rem;line-height:1;color:var(--accent-dark)}
 .care-preview .care-disclosure[open] summary::after{content:'−'}
 .care-preview .care-disclosure summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.care-preview .care-print-heading{display:none}
 .care-preview .care-body{padding:0 0 1.35rem}
 .care-preview .care-part{margin:1.2rem 0 0}
 .care-preview .care-part h3{font-size:1.05rem;margin:0 0 .4rem}
@@ -34,7 +35,10 @@
 .care-preview .copy-status{flex-basis:100%;font-size:.9rem}
 @media(forced-colors:active){.care-preview :is(.section-print-action,.print-action) :is(button,.care-save-pdf){color:LinkText;text-decoration:underline}}
 @media print {
-  @page { margin: 14mm; }
+  /* Let iOS use its printer margins when calculating and drawing pages. */
+  @supports not (-webkit-touch-callout: none) {
+    @page { margin: 14mm; }
+  }
   html, body.care-preview { background: white !important; color: #111; }
   body.care-preview { min-height: 0; font: 10.5pt/1.35 Arial, Helvetica, sans-serif; }
   .care-preview :is(header, footer, .back, .skip-link, .jump, .quiet, .section-print-action, .print-action, details.evidence) {
@@ -66,6 +70,9 @@
     font-size: 12pt;
   }
   .care-preview .care-disclosure summary::after { display: none; }
+  .care-preview .has-print-heading > summary { display: none; }
+  .care-preview .care-part .care-print-heading { display: block; font-size: 12pt; margin: 0 0 5pt; }
+  .care-preview .org-section { break-inside: avoid-page; page-break-inside: avoid; }
   .care-preview .care-body { padding: 0 0 5pt; }
   .care-preview .care-part { margin: 5pt 0 0; break-inside: avoid-page; page-break-inside: avoid; }
   .care-preview .care-part h3 { font-size: 11pt; margin: 0 0 2pt; }

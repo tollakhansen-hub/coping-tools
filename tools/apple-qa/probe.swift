@@ -60,7 +60,7 @@ final class Probe: NSObject, WKNavigationDelegate {
     func load(_ path: String) async throws {
         try await withCheckedThrowingContinuation { continuation in
             pending = continuation
-            let url = URL(string: "https://coping.tools/" + path)!
+            let url = URL(string: "http://127.0.0.1:8765/" + path)!
             web.load(URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20))
         }
         _ = try await web.callAsyncJavaScript("await document.fonts.ready; return document.title;", arguments: [:], in: nil, contentWorld: .page)
@@ -173,7 +173,15 @@ final class Probe: NSObject, WKNavigationDelegate {
                             ]
                             let marker = lang == "es" ? markers[index].1 : markers[index].0
                             let otherSection = lang == "es" ? "Cuando todo parece demasiado" : "When everything feels too much"
-                            outcomes.append("\(filename) pages=\(pdf.pageCount) expectedEnding=\(content.contains(marker)) otherSection=\(content.contains(otherSection))")
+                            let sectionHeadings = lang == "es"
+                                ? ["Cuando todo parece demasiado", "Decisión y seguridad en el apoyo cotidiano"]
+                                : ["When everything feels too much", "Choice and safety in everyday support"]
+                            let orphan = index == 3 && (0..<max(0, pdf.pageCount - 1)).contains { pageIndex in
+                                guard let page = pdf.page(at: pageIndex)?.string else { return false }
+                                let text = page.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+                                return sectionHeadings.contains { text.hasSuffix($0) }
+                            }
+                            outcomes.append("\(filename) pages=\(pdf.pageCount) words=\(content.split(separator: " ").count) expectedEnding=\(content.contains(marker)) otherSection=\(content.contains(otherSection)) orphanHeading=\(orphan)")
                         }
                     }
                 } catch {
