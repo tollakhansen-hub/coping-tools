@@ -1,5 +1,17 @@
 # Evidence review log
 
+## 1 December 2026 — Published evidence notes rechecked
+
+Compared the English and Spanish evidence notes for the five coping guides, the guide chooser and Practical Support against the accessible sources. This was a focused editorial evidence review. Some linked pages could only be checked through indexed material or alternate source pages. The date records this review of the notes.
+
+- **Low mood:** The brief online action-planning component met the authors' prespecified minimum effect at two weeks. The eight-week estimate fell below that threshold. [Study](https://doi.org/10.1177/21677026261470339)
+- **Overload:** The trial's pooled analysis excluded students who did not use the resource. It found changes over time relative to waitlist, but at eight weeks the only statistically clear between-group difference was in reported unhelpful coping. [Trial, Results](https://mental.jmir.org/2026/1/e74205)
+- **After an event:** The observational meta-analysis concerns television coverage of mass trauma. The association with post-traumatic stress symptoms was small. [Review](https://pubmed.ncbi.nlm.nih.gov/30913350/)
+- **Practical Support:** The reassurance recommendation concerns carer involvement when reassurance forms part of OCD or body dysmorphic disorder. [NICE CG31](https://www.nice.org.uk/guidance/cg31/chapter/Recommendations)
+- **Other notes:** Rechecked the evidence summaries on muscle relaxation, breathing, repetitive thoughts and the guide chooser. The literature supports broader interventions or principles, with indirect relevance to these pages.
+
+The evidence review dates were refreshed in both languages. Setting-specific clinical review of Practical Support remains outstanding.
+
 ## 13 November 2026 — WHO self-help guidance and targeted safety-boundary review
 
 Scope: Read-only comparison of the five coping guides with the available official descriptions of WHO's 2026 *Psychological self-help interventions* publication and its *Step-by-Step* annex, followed by a focused safety-wording review of two guides. This was **not** a full-text, page-by-page audit of either WHO document; the complete PDFs were not accessible during the review.
