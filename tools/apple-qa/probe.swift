@@ -1,5 +1,6 @@
 import Foundation
 import WebKit
+import PDFKit
 #if os(iOS)
 import UIKit
 #else
@@ -31,6 +32,13 @@ final class SheetRenderer: UIPrintPageRenderer {
 final class Probe: NSObject, WKNavigationDelegate {
     let web = WKWebView(frame: .zero)
     var pending: CheckedContinuation<Void, Error>?
+    #if os(macOS)
+    var pendingPrint: CheckedContinuation<Bool, Never>?
+    @objc func didRunPrint(_ operation: NSPrintOperation, success: Bool, contextInfo: UnsafeMutableRawPointer?) {
+        pendingPrint?.resume(returning: success)
+        pendingPrint = nil
+    }
+    #endif
     let output: URL
     init(output: URL) {
         self.output = output
@@ -99,7 +107,7 @@ final class Probe: NSObject, WKNavigationDelegate {
         else { throw NSError(domain: "Guide PDF missing", code: 1) }
         try data.write(to: output.appendingPathComponent(name + ".pdf"))
     }
-    func printPDF(_ name: String, width: CGFloat, height: CGFloat) throws {
+    func printPDF(_ name: String, width: CGFloat, height: CGFloat) async throws {
         let url = output.appendingPathComponent(name + ".pdf")
         #if os(iOS)
         let renderer = SheetRenderer(width: width, height: height)
@@ -127,7 +135,12 @@ final class Probe: NSObject, WKNavigationDelegate {
         let operation = web.printOperation(with: info)
         operation.showsPrintPanel = false
         operation.showsProgressPanel = false
-        guard operation.run() else { throw NSError(domain: "AppKit print failed", code: 1) }
+        guard let window = web.window else { throw NSError(domain: "AppKit window missing", code: 1) }
+        let success = await withCheckedContinuation { continuation in
+            pendingPrint = continuation
+            operation.runModal(for: window, delegate: self, didRun: #selector(didRunPrint(_:success:contextInfo:)), contextInfo: nil)
+        }
+        guard success else { throw NSError(domain: "AppKit print failed", code: 1) }
         #endif
         guard FileManager.default.fileExists(atPath: url.path)
         else { throw NSError(domain: "Print PDF missing", code: 1) }
@@ -139,14 +152,30 @@ final class Probe: NSObject, WKNavigationDelegate {
             for (index, (path, control)) in tests.enumerated() {
                 let label = lang + "-" + outputRows[index]
                 do {
-                    try await load(prefix + path)
-                    if index < 2 { try await saveGuide(label + "-download") }
-                    let prepared = try await prepare(control)
-                    guard prepared == (control == nil ? "browser-print" : "print-called")
-                    else { throw NSError(domain: prepared, code: 1) }
-                    try printPDF(label + "-A4", width: 595.28, height: 841.89)
-                    try printPDF(label + "-Letter", width: 612, height: 792)
-                    outcomes.append(label + " rendered")
+                    let paperSizes: [(String, CGFloat, CGFloat)] = [("A4", 595.28, 841.89), ("Letter", 612, 792)]
+                    for (paper, width, height) in paperSizes {
+                        try await load(prefix + path)
+                        if index < 2 && paper == "A4" { try await saveGuide(label + "-download") }
+                        let prepared = try await prepare(control)
+                        guard prepared == (control == nil ? "browser-print" : "print-called")
+                        else { throw NSError(domain: prepared, code: 1) }
+                        let filename = label + "-" + paper
+                        try await printPDF(filename, width: width, height: height)
+                        if let pdf = PDFDocument(url: output.appendingPathComponent(filename + ".pdf")) {
+                            let content = (0..<pdf.pageCount).compactMap { pdf.page(at: $0)?.string }.joined(separator: " ")
+                                .split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+                            let markers = [
+                                ("emergency services", "servicios de emergencia"),
+                                ("emergency services", "servicios de emergencia"),
+                                ("aggression or restraint", "medidas de contención"),
+                                ("do not turn these into tests", "no lo conviertas en una prueba"),
+                                ("emergency services", "servicios de emergencia")
+                            ]
+                            let marker = lang == "es" ? markers[index].1 : markers[index].0
+                            let otherSection = lang == "es" ? "Cuando todo parece demasiado" : "When everything feels too much"
+                            outcomes.append("\(filename) pages=\(pdf.pageCount) expectedEnding=\(content.contains(marker)) otherSection=\(content.contains(otherSection))")
+                        }
+                    }
                 } catch {
                     outcomes.append(label + " ERROR " + String(describing: error))
                 }

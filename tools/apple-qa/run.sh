@@ -57,7 +57,6 @@ if [ -n "$id" ]; then
 PLIST
   xcrun --sdk iphonesimulator swiftc -parse-as-library -sdk "$sdk" -target "$arch-apple-ios17.0-simulator" tools/apple-qa/probe.swift -o "$app/ApplePrint"
   codesign --force --sign - "$app"
-  xcrun simctl status_bar "$id" override --time 12:00 --dataNetwork wifi --wifiMode active --wifiBars 3 --batteryState unplugged --batteryLevel 100 || true
   xcrun simctl openurl "$id" https://coping.tools/es/body-wont-settle/
   sleep 7
   xcrun simctl io "$id" screenshot "$out/ios/mobile-safari.png"
