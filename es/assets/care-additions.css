@@ -21,7 +21,6 @@
 .care-preview .quiet{font-size:.95rem}
 .care-preview .org-section{scroll-margin-top:1rem}
 @media(max-width:520px){.care-preview .care-disclosure summary{font-size:1.02rem}}
-@media print{.care-preview header,.care-preview footer,.care-preview .back,.care-preview .print-action,.care-preview .jump{display:none!important}.care-preview .care-disclosure .care-body{display:block!important}.care-preview .care-disclosure summary::after{display:none}.care-preview .care-disclosure{break-inside:auto}.care-preview .care-part{break-inside:avoid}body{background:white!important;color:black!important}}
 
 /* Section and full-resource actions share a compact, wrapping row. */
 .care-preview :is(.section-print-action,.print-action){display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
@@ -34,34 +33,41 @@
 .care-preview .copy-action span{min-width:0;text-align:start}
 .care-preview .copy-status{flex-basis:100%;font-size:.9rem}
 @media(forced-colors:active){.care-preview :is(.section-print-action,.print-action) :is(button,.care-save-pdf){color:LinkText;text-decoration:underline}}
-@media print{
-  .care-preview .section-print-action{display:none!important}
-  .care-preview details.care-disclosure.evidence{display:none!important}
-  .care-preview[data-print-mode="single"] main .shell > :not(h1):not(details.care-disclosure){display:none!important}
-  .care-preview[data-print-mode="single"] details.care-disclosure:not([data-print-selected]){display:none!important}
-  .care-preview[data-print-mode="single"] details.care-disclosure[data-print-selected]{display:block!important}
-  .care-preview details.care-disclosure summary{display:list-item!important;list-style:none!important}
-  .care-preview details.care-disclosure .care-body{display:block!important}
-  .care-preview .care-part{break-inside:avoid-page}
-}
-
-/* Print-only pagination refinements: preserve headings with their text. */
 @media print {
-  @page { size: A4; margin: 16mm; }
-  .care-preview details.care-disclosure summary,
-  .care-preview .care-part h3 { break-after: avoid-page !important; page-break-after: avoid !important; }
-  .care-preview .care-part p { orphans: 3; widows: 3; overflow-wrap: anywhere; }
-  .care-preview .care-part { break-inside: avoid-page; }
-  .care-preview main, .care-preview main .shell { max-width: 100% !important; width: auto !important; }
-}
-
-/* Print refinements: hide screen-only skip navigation and prevent orphan headings. */
-@media print {
-  .care-preview .skip-link,
-  .care-preview a[href="#main"],
-  .care-preview a[href="#content"] { display:none !important; }
-  .care-preview .care-part { break-inside:auto !important; page-break-inside:auto !important; }
-  .care-preview .care-part h3,
-  .care-preview details.care-disclosure summary { break-after:avoid-page !important; page-break-after:avoid !important; }
-  .care-preview .care-part p { orphans:3; widows:3; }
+  @page { margin: 14mm; }
+  html, body.care-preview { background: white !important; color: #111; }
+  body.care-preview { min-height: 0; font: 10.5pt/1.35 Arial, Helvetica, sans-serif; }
+  .care-preview :is(header, footer, .back, .skip-link, .jump, .quiet, .section-print-action, .print-action, details.evidence) {
+    display: none !important;
+  }
+  .care-preview[data-print-mode="single"] main .shell > :not(h1):not(details.care-disclosure),
+  .care-preview[data-print-mode="single"] details.care-disclosure:not([data-print-selected]) {
+    display: none !important;
+  }
+  .care-preview main { padding: 0; }
+  .care-preview main .shell { width: auto; max-width: none; margin: 0; }
+  .care-preview h1 { font-size: 21pt; margin: 0 0 10pt; }
+  .care-preview :is(h2, .intro-note h2, .org-section h2) { font-size: 13pt; }
+  .care-preview :is(h2, h3, .care-disclosure summary) {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+  .care-preview p { orphans: 2; widows: 2; }
+  .care-preview :is(.route-intro, .care-part p, .org-section p) {
+    font-size: inherit;
+    line-height: inherit;
+    max-width: none;
+    margin: 0 0 5pt;
+  }
+  .care-preview .care-disclosure summary {
+    display: block;
+    min-height: 0;
+    padding: 7pt 0 3pt;
+    font-size: 12pt;
+  }
+  .care-preview .care-disclosure summary::after { display: none; }
+  .care-preview .care-body { padding: 0 0 5pt; }
+  .care-preview .care-part { margin: 5pt 0 0; break-inside: avoid-page; page-break-inside: avoid; }
+  .care-preview .care-part h3 { font-size: 11pt; margin: 0 0 2pt; }
+  .care-preview :is(.intro-note, .org-section) { margin-top: 8pt; padding-top: 5pt; }
 }

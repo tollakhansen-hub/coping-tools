@@ -12,7 +12,9 @@
     return (copy.textContent || '').replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim();
   };
   const getGuide = () => {
-    const sections = [...main.querySelectorAll('.tool-section')].map(section => ({
+    const sectionElements = [...main.querySelectorAll('.tool-section')];
+    if (!sectionElements.length) throw new Error('Guide content missing');
+    const sections = sectionElements.map(section => ({
       stage: getText(section.querySelector('.stage-heading h2')),
       title: getText(section.querySelector('.stage-heading .tool-title')),
       blocks: [...section.querySelectorAll('p,li,h3')].filter(el => !el.closest('.stage-heading')).map(el => ({
@@ -20,8 +22,20 @@
         text: getText(el)
       })).filter(block => block.text)
     }));
-    const guide = {title:getText(main.querySelector('h1')),intro:getText(main.querySelector('.route-intro')),sections,urgent:[...main.querySelectorAll('.urgent-note')].map(getText).filter(Boolean).join('\n\n'),path:window.location.pathname};
-    if (!guide.title || !guide.urgent || !sections.length || !/^\/[a-z0-9-]+\/$/.test(guide.path)) throw new Error('Guide content missing');
+    const beforeSteps = [], afterSteps = [];
+    for (const note of main.querySelectorAll('.urgent-note')) {
+      const precedesSteps = note.compareDocumentPosition(sectionElements[0]) & Node.DOCUMENT_POSITION_FOLLOWING;
+      (precedesSteps ? beforeSteps : afterSteps).push(getText(note));
+    }
+    const guide = {
+      title: getText(main.querySelector('h1')),
+      intro: getText(main.querySelector('.route-intro')),
+      sections,
+      caution: beforeSteps.filter(Boolean).join('\n\n'),
+      urgent: afterSteps.filter(Boolean).join('\n\n'),
+      path: window.location.pathname
+    };
+    if (!guide.title || !guide.urgent || !/^\/[a-z0-9-]+\/$/.test(guide.path)) throw new Error('Guide content missing');
     return guide;
   };
   window.addResourceCopy?.(bar, {
@@ -33,7 +47,7 @@
       const sections = guide.sections.map(({ stage, title, blocks }) => [
         stage, title, ...blocks.map(({ style, text }) => style === 'li' ? '• ' + text : text)
       ].filter(Boolean).join('\n'));
-      return [guide.title, guide.intro, ...sections, guide.urgent, 'https://coping.tools' + guide.path]
+      return [guide.title, guide.intro, guide.caution, ...sections, guide.urgent, 'https://coping.tools' + guide.path]
         .filter(Boolean).join('\n\n');
     }
   });
@@ -83,6 +97,7 @@
     put(GREEN+' RG .8 w '+L+' '+y.toFixed(2)+' m '+(W-R)+' '+y.toFixed(2)+' l S');y-=28;
     para(guide.title,{size:21,leading:26,bold:true,after:11});
     para(guide.intro,{size:11,leading:15.2,after:10});
+    if (guide.caution) para(guide.caution,{size:10,bold:true,leading:14,after:10});
     // Measure each stage before placing its heading. If the complete stage fits
     // on a page, keep it together; otherwise keep the heading with the first
     // instructions and allow the remaining paragraphs to flow naturally.

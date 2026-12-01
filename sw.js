@@ -1,4 +1,4 @@
-const CACHE = "coping-tools-v53";
+const CACHE = "coping-tools-v54";
 const OFFLINE_PATH = "/offline";
 const PAGES = new Set(["/","/body-wont-settle/","/mind-wont-stop/","/too-much-at-once/","/feel-low-or-shut-down/","/something-has-happened/","/not-sure/","/about/","/for-organisations/","/practical-support/","/how-tools-are-chosen/","/update-history/","/privacy/","/share/"]);
 const CORE = [
@@ -48,10 +48,10 @@ const CORE = [
   "/assets/qr/print/too-much-at-once.svg",
   "/assets/qr/something-has-happened.svg",
   "/assets/qr/too-much-at-once.svg",
-  "/assets/guide-actions.js?v=20261121-pdf-support",
-  "/assets/guide-actions.css?v=20261107-copy-text",
-  "/assets/care-additions.css?v=20261107-copy-text",
-  "/assets/care-additions.css?v=20261107-action-icons",
+  "/assets/guide-actions.js?v=20261201-print",
+  "/assets/share-print.css?v=20261201-print",
+  "/assets/guide-actions.css?v=20261201-print",
+  "/assets/care-additions.css?v=20261201-print",
   "/assets/care-print.js?v=20261118-resource-stats",
   "/assets/coping-icon-192.png",
   "/assets/coping-icon-512.png",

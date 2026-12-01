@@ -1,8 +1,9 @@
 const CACHE_PREFIX = "coping-tools-es-";
-const CACHE = CACHE_PREFIX + "v7";
+const CACHE = CACHE_PREFIX + "v8";
 const OFFLINE_PATH = "/es/offline";
 const CORE = [
   "/assets/language-gateway.js",
+  "/assets/share-print.css",
   "/assets/fonts/atkinson-next-v7-italic-latin-ext.woff2",
   "/assets/fonts/atkinson-next-v7-italic-latin.woff2",
   "/assets/fonts/atkinson-next-v7-normal-latin-ext.woff2",

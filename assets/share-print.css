@@ -1,0 +1,21 @@
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: white !important; }
+  body { min-height: 0; font: 10.5pt/1.35 Arial, Helvetica, sans-serif; }
+  main, footer { padding: 8pt 0; }
+  .shell { width: auto; max-width: none; }
+  .org-intro { max-width: none; }
+  .org-intro h1 { font-size: 21pt; margin: 0 0 6pt; }
+  .org-section { margin-top: 8pt; padding: 5pt 0 0; }
+  .org-section p { font-size: inherit; line-height: inherit; max-width: none; }
+  .skip-link, .back, .share-copy-button, .share-qr-button,
+  .share-feedback, .share-qr-actions, .embed-widget-preview,
+  .share-panel > h3, .share-panel > details { display: none !important; }
+  .share-row { padding-block: 5pt; break-inside: avoid-page; }
+  .share-panel { margin: 5pt 0; overflow: visible; }
+  .org-section + .org-section .share-panel { break-inside: avoid-page; }
+  .share-panel-heading { padding-block: 5pt; background: white; }
+  h2, h3 { break-after: avoid-page; }
+  footer { break-inside: avoid-page; }
+  .footer-links { margin-bottom: 5pt; }
+}
