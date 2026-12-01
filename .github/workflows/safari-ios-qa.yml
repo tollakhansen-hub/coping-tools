@@ -1,0 +1,20 @@
+name: Safari and iOS print verification
+on:
+  push:
+    branches: [qa/safari-ios-print]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Apple browser tests
+        run: bash tools/apple-qa/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apple-browser-results
+          path: apple-qa-results/
+          retention-days: 3
