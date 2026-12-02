@@ -1,4 +1,4 @@
-const CACHE = "coping-tools-v56";
+const CACHE = "coping-tools-v57";
 const OFFLINE_PATH = "/offline";
 const PAGES = new Set(["/","/body-wont-settle/","/mind-wont-stop/","/too-much-at-once/","/feel-low-or-shut-down/","/something-has-happened/","/not-sure/","/about/","/for-organisations/","/practical-support/","/how-tools-are-chosen/","/update-history/","/privacy/","/share/"]);
 const CORE = [
@@ -51,6 +51,7 @@ const CORE = [
   "/assets/guide-actions.js?v=20261201-print",
   "/assets/share-print.css?v=20261201-apple-print",
   "/assets/guide-actions.css?v=20261202-first-minute",
+  "/assets/guide-actions.css?v=20261202-practical-step",
   "/assets/care-additions.css?v=20261201-apple-print",
   "/assets/care-print.js?v=20261201-apple-print",
   "/assets/coping-icon-192.png",

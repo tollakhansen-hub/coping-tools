@@ -52,3 +52,17 @@
     font-weight: 700;
   }
 }
+
+@media screen and (max-width: 40rem) {
+  .tool-page .practical-first-step {
+    margin-top: 0;
+    padding-top: .55rem;
+  }
+  .tool-page .practical-first-step .stage-heading {
+    padding-block: .55rem .65rem;
+    margin-bottom: .7rem;
+  }
+  .tool-page .practical-first-step .stage-heading::before {
+    margin-bottom: .4rem;
+  }
+}
