@@ -49,3 +49,10 @@
   a[href]:after{content:none!important}
   p,li{orphans:2;widows:2}
 }
+
+@media screen and (max-width: 40rem) {
+  .tool-page .stage-heading-first h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+}
