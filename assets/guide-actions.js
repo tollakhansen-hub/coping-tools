@@ -104,7 +104,10 @@
     const textHeight=(str,size,leading,after,indent=0)=>String(str).split(/\n\s*\n/).reduce(
       (total,part)=>total+wrap(part.replace(/\n/g,' '),size,W-R-L-indent).length*leading+after,0
     );
-    for(const section of guide.sections){
+    const source = 'More about this guide: coping.tools' + guide.path;
+    const supportHeight = 37 + textHeight(guide.urgent,10,14,5) + textHeight(source,8.6,11,0);
+    for (const [index, section] of guide.sections.entries()) {
+      const lastStage = index === guide.sections.length - 1;
       let needed=11+17
         +textHeight(section.stage.toUpperCase(),8.8,12,1)
         +textHeight(section.title,14,18,8);
@@ -114,7 +117,10 @@
         else needed+=textHeight(block.text,10.6,14.6,5);
       }
       const fullPageSpace=H-54-68;
-      ensure(needed+8 <= fullPageSpace ? needed+8 : 150);
+      // Keep the final support block with its stage when both fit on a fresh page.
+      // Earlier stages can continue on the next page when there is room to start.
+      const completeHeight = needed + 8 + (lastStage ? supportHeight : 0);
+      ensure(lastStage && completeHeight <= fullPageSpace ? completeHeight : Math.min(needed + 8, 150));
       y-=11;
       put(GREEN+' RG .8 w '+L+' '+y.toFixed(2)+' m '+(L+45)+' '+y.toFixed(2)+' l S');y-=17;
       para(section.stage.toUpperCase(),{size:8.8,bold:true,color:GREEN,leading:12,after:1});
@@ -125,10 +131,10 @@
         else para(block.text,{bold:block.style==='bold'});
       }
     }
-    ensure(65);y-=14;
+    ensure(supportHeight);y-=14;
     put(GREEN+' RG .8 w '+L+' '+y.toFixed(2)+' m '+(W-R)+' '+y.toFixed(2)+' l S');y-=23;
     para(guide.urgent,{size:10,bold:true,leading:14});
-    para('More about this guide: coping.tools'+guide.path,{size:8.6,leading:11,color:MUTED,after:0});
+    para(source,{size:8.6,leading:11,color:MUTED,after:0});
     newPage();
     const objects=['<< /Type /Catalog /Pages 2 0 R >>','','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
     const kids=[];
