@@ -574,6 +574,11 @@ export default {
     headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     const isHTML = headers.get("Content-Type")?.toLowerCase().includes("text/html");
+    if (isHTML) headers.set("Content-Type", "text/html; charset=utf-8");
+    if (url.hostname === "coping.tools" && response.ok && !isHTML &&
+        (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/es/assets/"))) {
+      headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    }
     const isOwnerDashboard = isHTML && (
       url.pathname === "/private-stats/" ||
       url.pathname === "/private-stats" ||
@@ -619,9 +624,11 @@ export default {
     headers.set("Content-Security-Policy", contentSecurityPolicy(nonce));
     headers.delete("Content-Security-Policy-Report-Only");
     if (isHTML) {
-      // Retain offline service-worker caching, but never share a nonce-bearing
-      // page through an intermediary cache or reuse the static asset's ETag.
-      headers.set("Cache-Control", "private, no-cache");
+      // Keep CSP nonce and body together; do not enable edge caching of HTML.
+      // The production response policy permits browser caching of public pages.
+      headers.set("Cache-Control", url.hostname === "coping.tools" && response.ok
+        ? "public, max-age=3600, stale-while-revalidate=86400"
+        : "private, no-cache");
       headers.delete("ETag");
       headers.delete("Last-Modified");
       headers.delete("Content-Length");
