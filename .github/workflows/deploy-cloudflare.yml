@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Check out main
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Deploy Worker and static assets
         uses: cloudflare/wrangler-action@v3
         with:
@@ -25,3 +27,8 @@ jobs:
           accountId: 14ca6e5fbd8b5a9b390e16633b2a92c2
           wranglerVersion: "4.162.0"
           command: deploy --config wrangler.jsonc
+      - name: Notify IndexNow of changed canonical pages
+        if: github.event_name == 'push'
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: python3 tools/content/notify-indexnow.py
