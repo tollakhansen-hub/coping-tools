@@ -10,4 +10,8 @@ Keep English-facing copy in English. The English homepage offers a small «En es
 
 Record language-only wording edits in the update history for the edition they affect. Record substantive changes that affect both editions in both update histories.
 
+## Sitemap modification dates
+
+Keep all canonical English and Spanish public pages in `sitemap.xml`. Set `lastmod` only to the date of a verified significant change to that individual page (main content, meaningful links or structured data). Do not reset all dates on deployment or for formatting-only changes. Omit `lastmod` where the date is not known; add it when the page has a documented significant change. Check both editions when updating the sitemap.
+
 <!-- deployment-trigger: 2026-09-29T22:57+01:00 -->
