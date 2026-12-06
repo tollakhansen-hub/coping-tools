@@ -22,18 +22,15 @@
         text: getText(el)
       })).filter(block => block.text)
     }));
-    const beforeSteps = [], afterSteps = [];
-    for (const note of main.querySelectorAll('.urgent-note:not(.guide-emergency)')) {
-      const precedesSteps = note.compareDocumentPosition(sectionElements[0]) & Node.DOCUMENT_POSITION_FOLLOWING;
-      (precedesSteps ? beforeSteps : afterSteps).push(getText(note));
-    }
+    const support = main.querySelector('.guide-support');
     const guide = {
       title: getText(main.querySelector('h1')),
       intro: getText(main.querySelector('.route-intro')),
       sections,
-      caution: beforeSteps.filter(Boolean).join('\n\n'),
-      urgent: afterSteps.filter(Boolean).join('\n\n'),
-      emergency: getText(main.querySelector('.guide-emergency')),
+      caution: getText(main.querySelector('.route-intro + .guide-caution')),
+      supportTitle: getText(support?.querySelector('h2')) || 'When to get more support',
+      urgent: getText(support?.querySelector('.urgent-note:not(.guide-emergency)')),
+      emergency: getText(support?.querySelector('.guide-emergency')),
       path: window.location.pathname
     };
     if (!guide.title || !guide.urgent || !/^\/[a-z0-9-]+\/$/.test(guide.path)) throw new Error('Guide content missing');
@@ -48,7 +45,7 @@
       const sections = guide.sections.map(({ stage, title, blocks }) => [
         stage, title, ...blocks.map(({ style, text }) => style === 'li' ? '• ' + text : text)
       ].filter(Boolean).join('\n'));
-      return [guide.title, guide.intro, guide.caution, ...sections, guide.urgent, guide.emergency, 'https://coping.tools' + guide.path]
+      return [guide.title, guide.intro, guide.caution, ...sections, guide.supportTitle, guide.urgent, guide.emergency, 'https://coping.tools' + guide.path]
         .filter(Boolean).join('\n\n');
     }
   });
@@ -97,7 +94,7 @@
     draw('coping.tools','F2',9.5,GREEN,L,y);y-=15;
     put(GREEN+' RG .8 w '+L+' '+y.toFixed(2)+' m '+(W-R)+' '+y.toFixed(2)+' l S');y-=28;
     para(guide.title,{size:21,leading:26,bold:true,after:11});
-    para(guide.intro,{size:11,leading:15.2,after:10});
+    if (guide.intro) para(guide.intro,{size:11,leading:15.2,after:10});
     if (guide.caution) para(guide.caution,{size:10,leading:14,after:10});
     // Measure each stage before placing its heading. If the complete stage fits
     // on a page, keep it together; otherwise keep the heading with the first
@@ -107,6 +104,7 @@
     );
     const source = 'More about this guide: coping.tools' + guide.path;
     const supportHeight = 37
+      + textHeight(guide.supportTitle,11.6,16,6)
       + textHeight(guide.urgent,10,14,5)
       + (guide.emergency ? textHeight(guide.emergency,10,14,5) : 0)
       + textHeight(source,8.6,11,0);
@@ -137,6 +135,7 @@
     }
     ensure(supportHeight);y-=14;
     put(GREEN+' RG .8 w '+L+' '+y.toFixed(2)+' m '+(W-R)+' '+y.toFixed(2)+' l S');y-=23;
+    para(guide.supportTitle,{size:11.6,bold:true,leading:16,after:6});
     para(guide.urgent,{size:10,leading:14});
     if (guide.emergency) para(guide.emergency,{size:10,bold:true,leading:14});
     para(source,{size:8.6,leading:11,color:MUTED,after:0});

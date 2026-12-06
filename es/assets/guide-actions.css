@@ -15,10 +15,9 @@
 @media(max-width:340px){.guide-actions{gap:.45rem}.guide-action{font-size:.88rem}}
 @media(forced-colors:active){.guide-action{color:LinkText;text-decoration:underline}.guide-action:hover{color:LinkText}}
 
-.tool-page .guide-caution{margin:.8rem 0 0}
-.tool-page .guide-caution+.tool-section{margin-top:1rem}
-.tool-page .tool-section .exercise-alternative{margin-top:0}
+.tool-page .tool-section .guide-caution{margin:.55rem 0 .8rem}
 .tool-page .guide-support{margin:1.65rem 0 0}
+.tool-page .guide-support h2{margin:0 0 .3rem;font-size:1rem;line-height:1.35}
 .tool-page .guide-support .urgent-note{margin:0;font-size:.94rem;line-height:1.5;color:var(--ink)}
 .tool-page .guide-support .guide-emergency{margin-top:.45rem;font-size:1rem}
 
@@ -55,6 +54,7 @@
   .tool-page.print-compact-guide .print-evidence-note{margin-top:6pt!important;padding-top:4pt!important}
   .tool-page .guide-caution{border:0!important;padding:0!important;margin:0 0 8pt!important}
   .tool-page .guide-support{break-inside:avoid-page;margin:14pt 0 0;padding-top:8pt;border-top:1px solid #bbb}
+  .tool-page .guide-support h2{font-size:10pt!important;margin:0 0 3pt!important}
   .tool-page .guide-support .urgent-note{border:0!important;padding:0!important;margin:0 0 5pt!important}
   a[href]:after{content:none!important}
   p,li{orphans:2;widows:2}
