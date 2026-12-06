@@ -24,7 +24,7 @@
       })).filter(block => block.text)
     }));
     const beforeSteps = [], afterSteps = [];
-    for (const note of main.querySelectorAll('.urgent-note')) {
+    for (const note of main.querySelectorAll('.urgent-note:not(.guide-emergency)')) {
       const precedesSteps = note.compareDocumentPosition(sectionElements[0]) & Node.DOCUMENT_POSITION_FOLLOWING;
       (precedesSteps ? beforeSteps : afterSteps).push(getText(note));
     }
@@ -34,6 +34,7 @@
       sections,
       caution: beforeSteps.filter(Boolean).join('\n\n'),
       urgent: afterSteps.filter(Boolean).join('\n\n'),
+      emergency: getText(main.querySelector('.guide-emergency')),
       path: window.location.pathname
     };
     if (!guide.title || !guide.urgent || !/^\/(?:es(?:-review)?\/)?[a-z0-9-]+\/$/.test(guide.path)) throw new Error('Guide content missing');
@@ -47,7 +48,7 @@
       const sections = guide.sections.map(({ stage, title, blocks }) => [
         stage, title, ...blocks.map(({ style, text }) => style === 'li' ? '• ' + text : text)
       ].filter(Boolean).join('\n'));
-      return [guide.title, guide.intro, guide.caution, ...sections, guide.urgent, more + guide.path]
+      return [guide.title, guide.intro, guide.caution, ...sections, guide.urgent, guide.emergency, more + guide.path]
         .filter(Boolean).join('\n\n');
     }
   });
@@ -97,7 +98,7 @@
     put(GREEN+' RG .8 w '+L+' '+y.toFixed(2)+' m '+(W-R)+' '+y.toFixed(2)+' l S');y-=28;
     para(guide.title,{size:21,leading:26,bold:true,after:11});
     para(guide.intro,{size:11,leading:15.2,after:10});
-    if (guide.caution) para(guide.caution,{size:10,bold:true,leading:14,after:10});
+    if (guide.caution) para(guide.caution,{size:10,leading:14,after:10});
     // Measure each stage before placing its heading. If the complete stage fits
     // on a page, keep it together; otherwise keep the heading with the first
     // instructions and allow the remaining paragraphs to flow naturally.
@@ -105,7 +106,10 @@
       (total,part)=>total+wrap(part.replace(/\n/g,' '),size,W-R-L-indent).length*leading+after,0
     );
     const source = more + guide.path;
-    const supportHeight = 37 + textHeight(guide.urgent,10,14,5) + textHeight(source,8.6,11,0);
+    const supportHeight = 37
+      + textHeight(guide.urgent,10,14,5)
+      + (guide.emergency ? textHeight(guide.emergency,10,14,5) : 0)
+      + textHeight(source,8.6,11,0);
     for (const [index, section] of guide.sections.entries()) {
       const lastStage = index === guide.sections.length - 1;
       let needed=11+17
@@ -133,7 +137,8 @@
     }
     ensure(supportHeight);y-=14;
     put(GREEN+' RG .8 w '+L+' '+y.toFixed(2)+' m '+(W-R)+' '+y.toFixed(2)+' l S');y-=23;
-    para(guide.urgent,{size:10,bold:true,leading:14});
+    para(guide.urgent,{size:10,leading:14});
+    if (guide.emergency) para(guide.emergency,{size:10,bold:true,leading:14});
     para(source,{size:8.6,leading:11,color:MUTED,after:0});
     newPage();
     const objects=['<< /Type /Catalog /Pages 2 0 R >>','','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];

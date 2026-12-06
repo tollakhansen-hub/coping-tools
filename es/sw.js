@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "coping-tools-es-";
-const CACHE = CACHE_PREFIX + "v12";
+const CACHE = CACHE_PREFIX + "v13";
 const OFFLINE_PATH = "/es/offline";
 const CORE = [
   "/assets/language-gateway.js",
