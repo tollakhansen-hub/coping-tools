@@ -1,2 +1,2 @@
 beautifulsoup4==4.15.0
-reportlab==5.1.0
+weasyprint==69.0

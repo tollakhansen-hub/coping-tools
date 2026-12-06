@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "coping-tools-es-";
-const CACHE = CACHE_PREFIX + "v11";
+const CACHE = CACHE_PREFIX + "v12";
 const OFFLINE_PATH = "/es/offline";
 const CORE = [
   "/assets/language-gateway.js",
@@ -26,7 +26,7 @@ const CORE = [
   "/es/assets/evidence-expand.js",
   "/es/assets/favicon-96.png",
   "/es/assets/favicon.svg",
-  "/es/assets/guide-actions.css?v=20261202-first-minute",
+  "/es/assets/guide-actions.css",
   "/es/assets/guide-actions.js",
   "/es/assets/language.js",
   "/es/assets/pebble-icon-180-20261006.png",
