@@ -1,5 +1,11 @@
 # Evidence review log
 
+## 7 December 2026 — Body guide opening and grounding
+
+- The WHO stress guide describes using the senses to refocus on the surroundings. Leicestershire Partnership NHS Trust describes focusing on a single object and observing features including its shape. [WHO guide](https://www.who.int/publications/i/item/9789240003927) · [NHS exercise](https://www.leicspart.nhs.uk/wp-content/uploads/2022/07/497-Managing-distress-2.pdf#page=6)
+- The Self-Help Plus cluster trial enrolled 694 South Sudanese refugee women in Uganda. The full guided five-session programme reduced distress at three-month follow-up compared with enhanced usual care. The trial evaluated the full programme. A focused search identified no direct test of this short one-object prompt. [Trial](https://pubmed.ncbi.nlm.nih.gov/31981556/)
+- Decision: give everyday examples in the first step and explain the grounding rationale and limits in the English and Spanish evidence notes. This targeted check covers grounding.
+
 ## 1 December 2026 — Published evidence notes rechecked
 
 Compared the English and Spanish evidence notes for the five coping guides, the guide chooser and Practical Support against the accessible sources. This was a focused editorial evidence review. Some linked pages could only be checked through indexed material or alternate source pages. The date records this review of the notes.
