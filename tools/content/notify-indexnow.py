@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 host = "coping.tools"
 key = "74c2077994b05fdb34689b868ffa790fc"
 key_url = f"https://{host}/{key}.txt"
+headers = {"User-Agent": f"{host} IndexNow release notifier/1.0 (+https://{host}/)"}
 before = os.environ.get("BEFORE_SHA", "")
 after = os.environ["GITHUB_SHA"]
 if not before or set(before) == {"0"}:
@@ -30,18 +31,22 @@ urls = sorted({f"https://{host}/" + p[:-len("index.html")]
 if not urls:
     print("No changed canonical HTML pages.")
     sys.exit(0)
+stage = "key verification"
 try:
-    with urllib.request.urlopen(key_url, timeout=20) as response:
+    verification = urllib.request.Request(key_url, headers=headers)
+    with urllib.request.urlopen(verification, timeout=20) as response:
         if response.read().decode().strip() != key:
             raise ValueError("Published IndexNow verification file does not match")
+    stage = "submission"
     request = urllib.request.Request(
         "https://api.indexnow.org/indexnow",
         data=json.dumps({"host": host, "key": key, "keyLocation": key_url,
                          "urlList": urls}).encode(),
-        headers={"Content-Type": "application/json; charset=utf-8"},
+        headers={**headers, "Content-Type": "application/json; charset=utf-8"},
         method="POST",
     )
     with urllib.request.urlopen(request, timeout=30) as response:
-        print(f"IndexNow HTTP {response.status}: submitted {len(urls)} URLs")
+        pending = " (key validation pending)" if response.status == 202 else ""
+        print(f"IndexNow HTTP {response.status}: submitted {len(urls)} URLs{pending}")
 except (OSError, ValueError) as error:
-    print(f"::warning::IndexNow notification failed: {error}")
+    print(f"::warning::IndexNow {stage} failed: {error}")
