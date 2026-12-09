@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "coping-tools-es-";
-const CACHE = CACHE_PREFIX + "v18";
+const CACHE = CACHE_PREFIX + "v19";
 const OFFLINE_PATH = "/es/offline";
 const CORE = [
   "/assets/guide-actions.js",
