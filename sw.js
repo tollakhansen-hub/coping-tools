@@ -1,4 +1,4 @@
-const CACHE = "coping-tools-v67";
+const CACHE = "coping-tools-v68";
 const OFFLINE_PATH = "/offline";
 const PAGES = new Set(["/","/body-wont-settle/","/mind-wont-stop/","/too-much-at-once/","/feel-low-or-shut-down/","/something-has-happened/","/not-sure/","/about/","/for-organisations/","/practical-support/","/how-tools-are-chosen/","/update-history/","/privacy/","/share/"]);
 const CORE = [
@@ -48,7 +48,7 @@ const CORE = [
   "/assets/qr/print/too-much-at-once.svg",
   "/assets/qr/something-has-happened.svg",
   "/assets/qr/too-much-at-once.svg",
-  "/assets/guide-actions.js?v=20261207-guide-exports",
+  "/assets/guide-actions.js?v=20261209-guide-exports",
   "/assets/share-print.css?v=20261201-apple-print",
   "/assets/guide-actions.css?v=20261207-guide-exports",
   "/assets/care-additions.css?v=20261201-apple-print",
@@ -82,6 +82,11 @@ function cacheKey(request) {
   if (request.method !== "GET") return null;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return null;
+  // Older Spanish pages linked to English navigations with ?lang=en.
+  if (request.mode === "navigate" && url.search === "?lang=en" &&
+      (PAGES.has(url.pathname) || url.pathname === OFFLINE_PATH)) {
+    return url.pathname;
+  }
   // Exact keys exclude APIs, Cloudflare endpoints and arbitrary query strings.
   const key = url.pathname + url.search;
   return ALLOWED.has(key) ? key : null;

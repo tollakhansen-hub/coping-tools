@@ -8,7 +8,7 @@
   const isSpanish = language === 'es';
   const resource = window.location.pathname;
   const sourceLabel = isSpanish ? 'Más información sobre esta guía: coping.tools' : 'More about this guide: coping.tools';
-  const copySource = isSpanish ? sourceLabel : 'https://coping.tools';
+  const copySource = (isSpanish ? 'Más información sobre esta guía: ' : '') + 'https://coping.tools';
   const track = action => {
     if (!isSpanish) window.recordResourceAction?.(resource, action);
   };
@@ -239,7 +239,12 @@
     const parents = pages.map(({ parents }, index) => index + ' [' + parents.map(tag => ref(tagIds.get(tag))).join(' ') + ']');
     const parentTree = objects.push('<< /Nums [' + parents.join(' ') + '] >>');
     objects[structRoot - 1] = '<< /Type /StructTreeRoot /K ' + ref(documentId) + ' /ParentTree ' + ref(parentTree) + ' /ParentTreeNextKey ' + pages.length + ' >>';
-    objects[0] = '<< /Type /Catalog /Pages 2 0 R /Lang (' + language + ') /MarkInfo << /Marked true >> /StructTreeRoot ' + ref(structRoot) + ' >>';
+    // PDF text strings use UTF-16BE here to preserve accents and punctuation.
+    const title = 'FEFF' + guide.title.split('').map(char =>
+      char.charCodeAt(0).toString(16).padStart(4, '0')
+    ).join('');
+    const infoId = objects.push('<< /Title <' + title + '> >>');
+    objects[0] = '<< /Type /Catalog /Pages 2 0 R /Lang (' + language + ') /ViewerPreferences << /DisplayDocTitle true >> /MarkInfo << /Marked true >> /StructTreeRoot ' + ref(structRoot) + ' >>';
     objects[1] = '<< /Type /Pages /Kids [' + pageIds.map(ref).join(' ') + '] /Count ' + pageIds.length + ' >>';
     const bytes=[];const add=str=>{for(let i=0;i<str.length;i++)bytes.push(str.charCodeAt(i));};
     add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
@@ -248,7 +253,7 @@
     const xref=bytes.length;
     add('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
     for(let i=1;i<offsets.length;i++)add(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
-    add('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+    add('trailer\n<< /Size '+offsets.length+' /Root 1 0 R /Info '+ref(infoId)+' >>\nstartxref\n'+xref+'\n%%EOF\n');
     return new Blob([Uint8Array.from(bytes)],{type:'application/pdf'});
   }
 
