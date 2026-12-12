@@ -13,11 +13,11 @@
           const field = document.createElement('textarea');
           field.value = url;
           field.setAttribute('readonly', '');
-          field.style.position = 'fixed';
-          field.style.opacity = '0';
+          field.className = 'clipboard-fallback-field';
           document.body.appendChild(field);
           try {
             field.select();
+            field.setSelectionRange(0, field.value.length);
             if (!document.execCommand('copy')) throw new Error('Copy unavailable');
           } finally {
             field.remove();

@@ -5,7 +5,7 @@ const setInstallVisible=visible=>{if(installLink)installLink.hidden=!visible;if(
 const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
 const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const trackInstallEvent=event=>fetch("/api/install-event",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({event}),credentials:"same-origin",keepalive:true}).catch(()=>null);
+const trackInstallEvent=event=>location.origin!=="https://coping.tools"?Promise.resolve({ok:false}):fetch("/api/install-event",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({event}),credentials:"same-origin",keepalive:true}).catch(()=>null);
 // Keep the existing key so an app already counted on iPhone or iPad stays counted once.
 const FIRST_OPEN_KEY = "coping-tools-apple-first-open";
 let reportingFirstOpen = false;
@@ -69,7 +69,7 @@ if(installLink&&!isStandalone){
   if (manualInstructions) {
     const instructions = document.createElement("p");
     instructions.id = "app-install-instructions";
-    instructions.textContent = manualInstructions;
+    instructions.textContent = manualInstructions + (location.origin !== "https://coping.tools" ? " This private preview requires an internet connection." : "");
     instructions.hidden = true;
     installLink.closest("p").after(instructions);
     installLink.setAttribute("aria-controls", instructions.id);

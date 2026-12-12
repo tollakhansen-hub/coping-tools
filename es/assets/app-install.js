@@ -71,7 +71,7 @@ if(installLink&&!isStandalone){
   if (manualInstructions) {
     const instructions = document.createElement("p");
     instructions.id = "app-install-instructions";
-    instructions.textContent = manualInstructions;
+    instructions.textContent = manualInstructions + (location.origin !== "https://coping.tools" ? " Esta vista previa privada necesita conexión a internet." : "");
     instructions.hidden = true;
     installLink.closest("p").after(instructions);
     installLink.setAttribute("aria-controls", instructions.id);

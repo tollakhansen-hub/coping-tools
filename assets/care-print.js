@@ -93,3 +93,14 @@
   window.addEventListener('beforeprint', preparePrint);
   window.addEventListener('afterprint', restore);
 })();
+
+/* Open a linked care situation without changing the default disclosure layout. */
+(function () {
+  function openLinkedSituation() {
+    var id = location.hash.slice(1);
+    var section = document.getElementById(id);
+    if (section && section.matches("details.care-disclosure")) section.open = true;
+  }
+  openLinkedSituation();
+  window.addEventListener("hashchange", openLinkedSituation);
+})();

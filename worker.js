@@ -11,7 +11,7 @@ const RESOURCE_TARGETS = new Map([
   ...["all", "section-1", "section-2", "section-3", "section-4", "section-5"].map(
     section => ["/practical-support/#" + section, RESOURCE_ACTIONS]
   ),
-  ...["all-five-guides", ...[...FEEDBACK_PAGES].map(page => page.slice(1, -1))].map(
+  ...["all-five-guides", "practical-support", ...[...FEEDBACK_PAGES].map(page => page.slice(1, -1))].map(
     guide => ["/share/#" + guide, SHARE_ACTIONS]
   ),
   ...["embed-widget", "embed-button", "embed-selector"].map(kind => ["/share/#" + kind, ["copyEmbed"]])
@@ -405,6 +405,41 @@ function installStatsStub(env) {
   return env.INSTALL_STATS.get(id);
 }
 
+// Preserve canonical URLs and honour an explicit device-local language choice.
+const PUBLIC_LANGUAGE_PAGES = new Set(["/","/about/","/body-wont-settle/","/feel-low-or-shut-down/","/for-organisations/","/how-tools-are-chosen/","/mind-wont-stop/","/not-sure/","/practical-support/","/privacy/","/share/","/something-has-happened/","/too-much-at-once/","/update-history/"]);
+const LANGUAGE_COOKIE = "__Host-coping-language";
+function preferredLanguage(request) {
+  const saved = (request.headers.get("Cookie") || "").split(";").map(x => x.trim()).find(x => x.startsWith(LANGUAGE_COOKIE + "="))?.slice(LANGUAGE_COOKIE.length + 1);
+  if (saved === "en" || saved === "es") return saved;
+  let best = "en", quality = 0;
+  for (const entry of (request.headers.get("Accept-Language") || "").split(",")) {
+    const [tag, weight] = entry.trim().split(";");
+    const q = weight === undefined ? 1 : Number(weight.trim().split("=")[1]);
+    if (tag && q > quality && q <= 1) { quality = q; best = tag.toLowerCase().split("-")[0]; }
+  }
+  return best;
+}
+function redirectForLanguage(request, url) {
+  if (url.hostname !== "coping.tools" || !["GET","HEAD"].includes(request.method)) return null;
+  const base = url.pathname.startsWith("/es/") ? url.pathname.slice(3) : url.pathname;
+  if (!PUBLIC_LANGUAGE_PAGES.has(base)) return null;
+  const lang = url.searchParams.get("lang");
+  const headers = new Headers({"Cache-Control":"private, no-store","Vary":"Cookie, Accept-Language, Sec-Fetch-Site"});
+  if (lang === "en" || lang === "es") {
+    url.pathname = lang === "es" ? "/es" + base : base;
+    url.searchParams.delete("lang");
+    headers.set("Location",url.toString());
+    headers.set("Set-Cookie",LANGUAGE_COOKIE+"="+lang+"; Path=/; Max-Age=2592000; Secure; HttpOnly; SameSite=Lax");
+    return new Response(null,{status:303,headers});
+  }
+  if (url.pathname === "/" && request.headers.get("Sec-Fetch-Site") !== "same-origin" && preferredLanguage(request) === "es") {
+    url.pathname = "/es/";
+    headers.set("Location",url.toString());
+    return new Response(null,{status:302,headers});
+  }
+  return null;
+}
+
 async function handleRequest(request, env) {
     const url = new URL(request.url);
 
@@ -429,6 +464,9 @@ async function handleRequest(request, env) {
       url.pathname = "/practical-support/";
       return Response.redirect(url.toString(), 308);
     }
+
+    const languageResponse = redirectForLanguage(request, url);
+    if (languageResponse) return languageResponse;
 
     if (url.pathname === "/api/guide-event") {
       if (request.method !== "POST") return apiResponse("Method not allowed", 405, { Allow: "POST" });
@@ -564,6 +602,11 @@ export default {
     }
 
     const headers = new Headers(response.headers);
+    if (url.hostname === "coping.tools" && (url.pathname === "/" || url.pathname === "/es/")) {
+      const vary = headers.get("Vary");
+      headers.set("Vary", [vary, "Cookie", "Accept-Language", "Sec-Fetch-Site"].filter(Boolean).join(", "));
+      if (response.ok) headers.set("Content-Language", url.pathname === "/es/" ? "es" : "en");
+    }
     // Apply the same CSP on previews; restrict the longer HTTPS commitment
     // to the production hostname, without includeSubDomains or preload.
     if (url.hostname === "coping.tools") {
@@ -579,6 +622,7 @@ export default {
         (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/es/assets/"))) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
     }
+    if (url.pathname === "/sw.js" || url.pathname === "/es/sw.js" || url.pathname === "/manifest.webmanifest" || url.pathname === "/es/manifest.webmanifest") headers.set("Cache-Control", "no-cache");
     const isOwnerDashboard = isHTML && (
       url.pathname === "/private-stats/" ||
       url.pathname === "/private-stats" ||
