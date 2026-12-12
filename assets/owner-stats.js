@@ -19,6 +19,7 @@
   ].map(([key, label]) => ['/practical-support/#' + key, label]);
   const shareRows = [
     ['/share/#all-five-guides', 'All five coping guides'],
+    ['/share/#practical-support', 'Practical Support in Everyday Care'],
     ...routes.map(([key, label]) => ['/share/#' + key.slice(1, -1), label])
   ];
   const embedRows = [
