@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Build six tagged Practical Support downloads with WeasyPrint and Pango."""
+"""Build tagged Practical Support PDF downloads from the two published pages."""
 
 import argparse
 from datetime import date
 from html import escape
 from pathlib import Path
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 from weasyprint import HTML
@@ -22,85 +23,77 @@ PRINT_STYLES = """
         src: url("LiberationSans-Bold.ttf");
         font-weight: 700;
     }
-    @page { size: A4; margin: 35pt 42pt 23pt; }
+    @page {
+        size: A4;
+        margin: 36pt 42pt;
+        @bottom-right {
+            content: counter(page);
+            font: 9pt Care Sans, sans-serif;
+            color: #4f554f;
+        }
+    }
     body { margin: 0; font: 11.5pt/15pt Care Sans, sans-serif; }
-    .sheet {
-        position: relative;
-        box-sizing: border-box;
-        height: 778pt;
-        padding-bottom: 20pt;
-        break-after: page;
-    }
-    .sheet:last-child { break-after: auto; }
-    .kicker {
-        margin: 0 0 6pt;
-        color: #245d59;
-        font: 400 10pt/13pt Care Sans, sans-serif;
-    }
-    h2 { margin: 0 0 12pt; font-size: 17pt; line-height: 21pt; }
+    h1 { margin: 0 0 9pt; font-size: 18pt; line-height: 22pt; color: #245d59; }
+    h2 { margin: 0 0 10pt; font-size: 16pt; line-height: 20pt; }
     h3 { margin: 8pt 0 4pt; font-size: 11.5pt; line-height: 14pt; }
-    h2, h3 { break-after: avoid; }
+    h1, h2, h3 { break-after: avoid; }
     p { margin: 0 0 7pt; orphans: 2; widows: 2; }
-    footer {
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        display: flex;
-        justify-content: space-between;
-        border-top: 1px solid #cdc9bf;
-        padding-top: 3pt;
-        font-size: 8pt;
-        line-height: 12pt;
-        color: #4f554f;
-    }
-    footer a { color: inherit; }
+    a { color: #245d59; }
+    .break-before { break-before: page; }
+    .intro h2 { font-size: 13pt; line-height: 16pt; }
+    .situation { margin-top: 12pt; }
+    .safety { margin-top: 16pt; }
+    .version { margin-top: 15pt; font-size: 9.5pt; color: #4f554f; }
 """
 
 
-def render_section(section, title, date_text, url, page_number):
-    title_tag = "h1" if page_number == 1 else "p"
-    section_title = escape(section.summary.get_text(" ", strip=True))
+def markup(block):
+    return f"<{block.name}>{block.decode_contents()}</{block.name}>"
+
+
+def render_section(section, start_new_page):
+    title = escape(section.summary.get_text(" ", strip=True))
     blocks = (
         block for part in section.select(".care-part")
         for block in part.find_all(["h3", "p"], recursive=False)
     )
-    content = "\n".join(f"<{block.name}>{block.decode_contents()}</{block.name}>" for block in blocks)
-    return f"""
-        <section class="sheet">
-            <div>
-                <{title_tag} class="kicker">{escape(title)}</{title_tag}>
-                <h2>{section_title}</h2>
-                {content}
-            </div>
-            <footer>
-                <span>{escape(date_text)} | <a href="{escape(url)}">{escape(url.removeprefix("https://"))}</a></span>
-                <span>{page_number}</span>
-            </footer>
-        </section>
-    """
+    content = "\n".join(map(markup, blocks))
+    classes = "situation break-before" if start_new_page else "situation"
+    return f'<section class="{classes}"><h2>{title}</h2>{content}</section>'
 
 
-def build_pdf(path, sections, title, language, date_text, url):
-    content = "\n".join(
-        render_section(section, title, date_text, url, number)
-        for number, section in enumerate(sections, 1)
+def build_pdf(path, page, sections, language, date_text, url):
+    title = escape(page.h1.get_text(" ", strip=True))
+    intro = "\n".join(map(markup, page.select(".route-intro, .preview-care-scope, .intro-note")))
+    safety = page.select_one("main .org-section")
+    byline = page.select_one(".preview-byline")
+    combined = len(sections) > 1
+    situations = "\n".join(
+        render_section(section, start_new_page=index > 0)
+        for index, section in enumerate(sections)
     )
+    safety_class = "safety break-before" if combined else "safety"
     document = f"""<!doctype html>
         <html lang="{language}">
         <head>
             <meta charset="utf-8">
-            <title>{escape(title)}</title>
+            <title>{title}</title>
             <meta name="author" content="coping.tools">
             <style>{PRINT_STYLES}</style>
         </head>
-        <body>{content}</body>
+        <body>
+            <header class="intro"><h1>{title}</h1>{intro}</header>
+            {situations}
+            <section class="{safety_class}">
+                {safety.decode_contents()}
+                {markup(byline)}
+                <p class="version">{escape(date_text)} |
+                    <a href="{escape(url)}">{escape(url.removeprefix("https://"))}</a></p>
+            </section>
+        </body>
         </html>
     """
-    pdf = HTML(string=document, base_url=FONT_DIR.as_uri() + "/").render()
-    if len(pdf.pages) != len(sections):
-        raise ValueError(f"{path.name} must have one page per section, got {len(pdf.pages)} pages")
-    pdf.write_pdf(path, pdf_tags=True)
+    HTML(string=document, base_url=FONT_DIR.as_uri() + "/").write_pdf(path, pdf_tags=True)
 
 
 def main():
@@ -117,16 +110,17 @@ def main():
 
     source = (site_root / "practical-support/index.html").read_text(encoding="utf-8")
     page = BeautifulSoup(source, "html.parser")
-    title = page.h1.get_text(" ", strip=True)
+    for link in page.select("main a[href]"):
+        link["href"] = urljoin(url, link["href"])
     sections = page.select("details.care-disclosure:not(.evidence)")
     if len(sections) != 5:
         raise ValueError(f"Expected five {args.language} Practical Support sections, got {len(sections)}")
 
     for number, section in enumerate(sections, 1):
         path = site_root / "pdf" / f"{prefix}practical-support-section-{number}.pdf"
-        build_pdf(path, [section], title, args.language, date_text, url)
+        build_pdf(path, page, [section], args.language, date_text, url)
     combined = site_root / "pdf" / f"{prefix}practical-support-all-five.pdf"
-    build_pdf(combined, sections, title, args.language, date_text, url)
+    build_pdf(combined, page, sections, args.language, date_text, url)
 
 
 if __name__ == "__main__":
