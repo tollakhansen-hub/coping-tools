@@ -22,8 +22,11 @@ def pdf_text(reader):
     pages = []
     for number, page in enumerate(reader.pages, 1):
         body = page.extract_text().rstrip()
-        # The PDF template appends a page number after the body of each page.
-        body = body.removesuffix(f"\n{number}")
+        # Verify both running footers before comparing just the handout text.
+        footer = rf"\s*© 2026 Tollakur Hansen · coping\.tools\s*{number}$"
+        body, found = re.subn(footer, "", body)
+        if not found:
+            raise PdfReadError(f"Missing copyright or page number on page {number}")
         pages.append(body)
     # A hyphen already in the source can fall at a PDF line or page break.
     return re.sub(r"(?<=\w)-[^\S\n]*\n\s*(?=\w)", "-", "\n".join(pages))

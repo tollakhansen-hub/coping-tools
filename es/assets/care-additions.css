@@ -50,6 +50,14 @@
   }
   .care-preview main { padding: 0; }
   .care-preview main .shell { width: auto; max-width: none; margin: 0; }
+  .care-preview h1::after {
+    content: "© 2026 Tollakur Hansen · coping.tools/es/practical-support/";
+    display: block;
+    margin-top: 4pt;
+    font: 9pt/1.3 Arial, sans-serif;
+    letter-spacing: normal;
+    color: #444;
+  }
   .care-preview h1 { font-size: 21pt; margin: 0 0 10pt; }
   .care-preview :is(h2, .intro-note h2, .org-section h2) { font-size: 13pt; }
   .care-preview :is(h2, h3, .care-disclosure summary) {

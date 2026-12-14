@@ -406,7 +406,7 @@ function installStatsStub(env) {
 }
 
 // Preserve canonical URLs and honour an explicit device-local language choice.
-const PUBLIC_LANGUAGE_PAGES = new Set(["/","/about/","/body-wont-settle/","/feel-low-or-shut-down/","/for-organisations/","/how-tools-are-chosen/","/mind-wont-stop/","/not-sure/","/practical-support/","/privacy/","/share/","/something-has-happened/","/too-much-at-once/","/update-history/"]);
+const PUBLIC_LANGUAGE_PAGES = new Set(["/","/about/","/body-wont-settle/","/copyright/","/feel-low-or-shut-down/","/for-organisations/","/how-tools-are-chosen/","/mind-wont-stop/","/not-sure/","/practical-support/","/privacy/","/share/","/something-has-happened/","/too-much-at-once/","/update-history/"]);
 const LANGUAGE_COOKIE = "__Host-coping-language";
 function preferredLanguage(request) {
   const saved = (request.headers.get("Cookie") || "").split(";").map(x => x.trim()).find(x => x.startsWith(LANGUAGE_COOKIE + "="))?.slice(LANGUAGE_COOKIE.length + 1);

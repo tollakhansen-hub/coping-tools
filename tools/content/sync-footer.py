@@ -12,7 +12,7 @@ for item in ET.parse(ROOT/'sitemap.xml').iter():
  if not item.tag.endswith('loc'):continue
  path=ROOT/(item.text.removeprefix('https://coping.tools/').strip('/')+'/index.html').lstrip('/')
  template = templates['es' if path.relative_to(ROOT).parts[0] == 'es' else 'en']
- text=path.read_text();new,n=re.subn(r'<p class="copyright">.*?</p>',lambda _:template,text,flags=re.S)
+ text=path.read_text();new,n=re.subn(r'<span class="footer-meta">(?:[^<]|<span[^>]*>.*?</span>|<a[^>]*>.*?</a>)*</span>',lambda _:template,text,flags=re.S)
  if n!=1:raise ValueError(f'Expected one footer in {path}')
  if new!=text:
   if '--check' in sys.argv:failed.append(str(path.relative_to(ROOT)))

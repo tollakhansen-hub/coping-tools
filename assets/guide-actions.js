@@ -117,7 +117,7 @@
       put(GREEN + ' RG .8 w ' + L + ' ' + y.toFixed(2) + ' m ' + (L + length) + ' ' + y.toFixed(2) + ' l S');
     });
     const newPage = () => {
-      artifact(() => draw('coping.tools  |  ' + guide.path, 'F1', 8.2, MUTED, L, 31));
+      artifact(() => draw('© 2026 Tollakur Hansen  |  coping.tools' + guide.path, 'F1', 8.2, MUTED, L, 31));
       pages.push({ stream: commands.join('\n') + '\n', parents: pageParents });
       commands = [];
       pageParents = [];
