@@ -42,6 +42,9 @@ PRINT_STYLES = """
     .break-before { break-before: page; }
     .intro h2 { font-size: 13pt; line-height: 16pt; }
     .situation { margin-top: 12pt; }
+    .single-situation .situation h3 { margin: 5pt 0 3pt; }
+    .single-situation .intro p,
+    .single-situation .situation p { margin-bottom: 4pt; }
     .safety { margin-top: 16pt; }
     .version { margin-top: 15pt; font-size: 9.5pt; color: #4f554f; }
 """
@@ -72,7 +75,7 @@ def build_pdf(path, page, sections, language, date_text, url):
         render_section(section, start_new_page=index > 0)
         for index, section in enumerate(sections)
     )
-    safety_class = "safety break-before" if combined else "safety"
+    body_class = "" if combined else ' class="single-situation"'
     document = f"""<!doctype html>
         <html lang="{language}">
         <head>
@@ -81,10 +84,10 @@ def build_pdf(path, page, sections, language, date_text, url):
             <meta name="author" content="coping.tools">
             <style>{PRINT_STYLES}</style>
         </head>
-        <body>
+        <body{body_class}>
             <header class="intro"><h1>{title}</h1>{intro}</header>
             {situations}
-            <section class="{safety_class}">
+            <section class="safety break-before">
                 {safety.decode_contents()}
                 {markup(byline)}
                 <p class="version">{escape(date_text)} |
