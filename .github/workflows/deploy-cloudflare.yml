@@ -3,17 +3,35 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: coping-tools-production
+  group: coping-tools-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
   cancel-in-progress: false
 
 jobs:
+  verify-pdfs:
+    name: Check Practical Support PDFs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install content dependencies
+        run: python -m pip install -r tools/content/requirements.txt
+      - name: Compare downloads with both Practical Support pages
+        run: python tools/content/check-companion-pdfs.py
+
   deploy:
+    if: github.event_name != 'pull_request'
+    needs: verify-pdfs
     runs-on: ubuntu-latest
     steps:
       - name: Check out main
