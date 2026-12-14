@@ -10,6 +10,19 @@ Keep English-facing copy in English. The English homepage offers a small «En es
 
 Record language-only wording edits in the update history for the edition they affect. Record substantive changes that affect both editions in both update histories.
 
+## Practical Support downloads
+
+When text included in the Practical Support handouts changes, rebuild the English and Spanish PDFs. Use the page update date for each language.
+
+```sh
+python3 -m pip install -r tools/content/requirements.txt
+python3 tools/content/build-companion-pdfs.py --language en --date YYYY-MM-DD
+python3 tools/content/build-companion-pdfs.py --language es --date YYYY-MM-DD
+python3 tools/content/check-companion-pdfs.py
+```
+
+The check compares the handout text with the corresponding page and checks that each PDF has a version line. It runs on pull requests and before deployment.
+
 ## Sitemap modification dates
 
 Keep all canonical English and Spanish public pages in `sitemap.xml`. Set `lastmod` only to the date of a verified significant change to that individual page (main content, meaningful links or structured data). Do not reset all dates on deployment or for formatting-only changes. Omit `lastmod` where the date is not known; add it when the page has a documented significant change. Check both editions when updating the sitemap.
