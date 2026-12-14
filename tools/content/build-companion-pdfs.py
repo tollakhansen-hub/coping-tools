@@ -26,6 +26,11 @@ PRINT_STYLES = """
     @page {
         size: A4;
         margin: 36pt 42pt;
+        @bottom-left {
+            content: "© 2026 Tollakur Hansen · coping.tools";
+            font: 9pt Care Sans, sans-serif;
+            color: #4f554f;
+        }
         @bottom-right {
             content: counter(page);
             font: 9pt Care Sans, sans-serif;
@@ -81,7 +86,7 @@ def build_pdf(path, page, sections, language, date_text, url):
         <head>
             <meta charset="utf-8">
             <title>{title}</title>
-            <meta name="author" content="coping.tools">
+            <meta name="author" content="Tollakur Hansen">
             <style>{PRINT_STYLES}</style>
         </head>
         <body{body_class}>

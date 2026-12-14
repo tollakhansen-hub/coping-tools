@@ -1,7 +1,6 @@
 // Run with: node .github/scripts/check-offline-assets.cjs
 const { readFileSync } = require("node:fs");
 const { resolve } = require("node:path");
-const { runInNewContext } = require("node:vm");
 
 const root = resolve(__dirname, "../..");
 const read = path => readFileSync(resolve(root, path), "utf8");
@@ -9,21 +8,22 @@ const missing = [];
 let pageCount = 0;
 
 for (const prefix of ["", "/es"]) {
-  const spanish = prefix === "/es";
-  const core = runInNewContext(
-    read((prefix + "/sw.js").slice(1)) + "\n[...CORE]",
-    { self: { addEventListener() {} } }
-  );
+  // Both workers now pass their settings directly to the worker function.
+  const worker = read((prefix + "/sw.js").slice(1));
+  const settings = worker.match(/\)\((\{"cacheName":.*\})\);\s*$/s);
+  if (!settings) throw new Error("Cannot read worker settings for " + prefix + "/sw.js");
+  const { core, pages: routes, offline } = JSON.parse(settings[1]);
   const cached = new Set(core);
-  const pages = [...core.filter(path => path.endsWith("/")), prefix + "/offline.html"];
+  for (const route of [...routes, offline]) {
+    if (!cached.has(route)) missing.push(route);
+  }
+  const pages = [...routes, offline + ".html"];
   pageCount += pages.length;
   for (const route of pages) {
     const pagePath = route.slice(1) + (route.endsWith("/") ? "index.html" : "");
     const html = read(pagePath);
-    for (const [, asset] of html.matchAll(/(?:src|href)=["'](\/(?:es\/)?assets\/[^"']+\.(?:css|js)(?:\?[^"']*)?)["']/g)) {
-      // The Spanish worker caches by pathname. The English worker uses exact URLs.
-      const key = spanish ? asset.split("?")[0] : asset;
-      if (!cached.has(key)) missing.push(route + " → " + asset);
+    for (const [, asset] of html.matchAll(/(?:src|href)=["'](\/[^"']+\.(?:css|js)(?:\?[^"']*)?)["']/g)) {
+      if (!cached.has(asset)) missing.push(route + " → " + asset);
     }
   }
 }
