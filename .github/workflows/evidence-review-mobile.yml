@@ -55,7 +55,7 @@ jobs:
                           evidence.locator("summary").click()
                           assert evidence.get_attribute("open") is not None
                           assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"evidence overflow {url}"
-                          assert page.locator("a.care-save-pdf").count() == 5
+                          assert page.locator("a.care-save-pdf").count() == 6, "Expected five individual and one combined PDF link"
                       print(f"PASS {url} mobile layout and navigation")
                       ctx.close()
               browser.close()
