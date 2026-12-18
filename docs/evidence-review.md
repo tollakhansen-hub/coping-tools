@@ -1,5 +1,18 @@
 # Evidence review log
 
+## 18 December 2026 — Focused bilingual evidence additions
+
+Search and verification: Paper Search MCP (PubMed, OpenAlex) and LitSearch II (Crossref); recent indexing and publication dates were checked against accessible research records. This is an editorial evidence review, not an independent clinical assessment or formal GRADE evaluation.
+
+- [Martens et al. (2026)](https://doi.org/10.2196/89041): 111 adults participated; 96 had paired rumination assessments (d=0.53). The seven-day prompted intervention had no control group, actual exercise adherence was not assessed, choices were self-selected, and there was no clear exercise-type difference in subsequent rumination. More intense rumination was associated with lower perceived helpfulness. Included as preliminary, indirect evidence, not efficacy evidence.
+- [O’Toole et al. (online November 2026; 2027 issue)](https://doi.org/10.1016/j.jbtep.2026.102143): 107 adults; ten individual sessions, no clear added benefit of motor components. Increased activity did not statistically mediate improvement; environmental reward was a candidate mechanism without established temporal precedence. Follow-up uncontrolled with low response rates. Included as structured-treatment context only.
+- [González-Rullas et al. (2026)](https://doi.org/10.1111/jpm.70225): 19 studies, search through May 2025; narrative synthesis. Paired with [ODDESSI (2026)](https://doi.org/10.1016/S2215-0366(26)00229-4), 494 adults: primary time-to-relapse outcome null; promising secondary outcomes. Not evidence for informal activities.
+- [Khitra et al. (2026)](https://doi.org/10.1177/00048674261478446): 17 reviews; first online August, November issue. Experiences, not intervention effects. Included as contextual evidence; autonomy and confidentiality remain central.
+- Not included: [Näsling et al. (2026)](https://doi.org/10.1007/s12144-026-10423-y), average session 103 minutes, predominantly student samples, no validated risk-of-bias tool, and overlapping datasets; existing digital single-session evidence is closer to the delivery format. [Hatoum et al. (online December 2026; 2027 issue)](https://doi.org/10.1016/j.jad.2026.122809), structured worry exposure is not equivalent to the existing prompts.
+
+No exercises, safety wording, handout content or emergency guidance changed. Only the three bilingual pages have new evidence review dates; both history pages and the sitemap reflect the edits.
+
+
 ## 7 December 2026 — Body guide opening and grounding
 
 - The WHO stress guide describes using the senses to refocus on the surroundings. Leicestershire Partnership NHS Trust describes focusing on a single object and observing features including its shape. [WHO guide](https://www.who.int/publications/i/item/9789240003927) · [NHS exercise](https://www.leicspart.nhs.uk/wp-content/uploads/2022/07/497-Managing-distress-2.pdf#page=6)
