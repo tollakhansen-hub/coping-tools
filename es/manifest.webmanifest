@@ -1,8 +1,8 @@
 {
   "id": "/es-review/",
-  "name": "Herramientas de afrontamiento | coping.tools",
+  "name": "Guías de afrontamiento | coping.tools",
   "short_name": "coping.tools ES",
-  "description": "Herramientas de afrontamiento para momentos difíciles.",
+  "description": "Guías de afrontamiento para momentos difíciles.",
   "lang": "es",
   "start_url": "/es/",
   "scope": "/es/",
@@ -17,7 +17,7 @@
       "purpose": "any"
     },
     {
-      "src": "/es/assets/pebble-icon-512-20261006.png",
+      "src": "/assets/pebble-icon-512-20261006.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

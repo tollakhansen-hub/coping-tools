@@ -1,13 +1,11 @@
 /* The text and references remain readable if JavaScript is unavailable. */
 document.querySelectorAll("[data-evidence-expand]").forEach(section => {
   const lead = section.querySelector(".evidence-lead");
-  const inlineRest = section.querySelector(".evidence-inline-rest");
   const extra = section.querySelector(".evidence-extra");
   const toggle = section.querySelector(".evidence-toggle");
-  if (!lead || !inlineRest || !extra || !toggle) return;
+  if (!lead || !extra || !toggle) return;
 
   function setExpanded(expanded, keepFocus) {
-    inlineRest.hidden = !expanded;
     extra.hidden = !expanded;
     toggle.hidden = false;
     toggle.setAttribute("aria-expanded", String(expanded));
