@@ -1,6 +1,8 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "coping-tools",
+  "workers_dev": false,
+  "preview_urls": false,
   "main": "worker.js",
   "compatibility_date": "2026-09-29",
   "assets": {
