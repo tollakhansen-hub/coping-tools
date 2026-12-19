@@ -530,3 +530,8 @@
 /* The install link is only revealed by the original install controller. */
 @media screen { .preview-home-footer [data-install-app][hidden], .preview-home-footer [data-install-separator][hidden] { display: none !important; } .preview-home-footer #app-install-instructions { max-width: 65ch; font-size: 1rem; margin-block: .5rem; } }
 @media print { [data-install-app], [data-install-separator], #app-install-instructions { display: none !important; } }
+
+
+@media screen {
+  h1, h2, h3 { text-wrap: balance; }
+}
