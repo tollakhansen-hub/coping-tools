@@ -1,0 +1,7 @@
+.history-month { border-top: 1px solid var(--line); margin-block: 1rem; }
+.history-month > summary { cursor: pointer; padding-block: .8rem; font-size: 1.15rem; font-weight: 700; }
+.history-month > summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+@media print {
+  .history-month { break-inside: auto; }
+  .history-month > summary { break-after: avoid; }
+}
