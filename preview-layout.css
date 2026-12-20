@@ -535,3 +535,22 @@
 @media screen {
   h1, h2, h3 { text-wrap: balance; }
 }
+
+@media print {
+  .skip-link, .site-head, .back, .preview-footer-grid, footer .footer-links, footer .footer-contact { display: none !important; }
+  body:not(.tool-page):not(.care-preview) footer {
+    margin: 6pt 0 0;
+    padding: 0;
+    border: 0;
+  }
+  footer .copyright { margin: 0; font-size: 9pt; }
+  body:has(.preview-chooser-step) .footer-meta::after { content: " · coping.tools/#help-and-support"; }
+  html[lang="es"] body:has(.preview-chooser-step) .footer-meta::after { content: " · coping.tools/es/#ayuda-y-apoyo"; }
+  body:not(.tool-page):not(.care-preview) { min-height: 0; }
+  body:not(.tool-page):not(.care-preview) main { padding-block: 0; }
+  body:not(.tool-page):not(.care-preview) main .about-note { padding-block: 8pt 2pt; }
+  body:not(.tool-page):not(.care-preview) main p { margin-block: 5pt; }
+  body:not(.tool-page):not(.care-preview) main h1 { font-size: 24pt; margin-block: 0 6pt; }
+  html[lang="es"] .care-preview[data-print-mode="all"] .care-part { break-inside: auto; page-break-inside: auto; margin-top: 3pt; }
+  html[lang="es"] .care-preview[data-print-mode="all"] .care-part p { margin-bottom: 2pt; }
+}

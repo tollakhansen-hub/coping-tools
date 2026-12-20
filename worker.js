@@ -460,8 +460,11 @@ async function handleRequest(request, env) {
       return Response.redirect(url.toString(), 308);
     }
 
-    if (url.pathname === "/practical-support") {
-      url.pathname = "/practical-support/";
+    // Canonicalise only published pages. Leave assets, APIs and unknown paths alone.
+    const page = url.pathname === "/es" ? "" :
+      url.pathname.startsWith("/es/") ? url.pathname.slice(3) : url.pathname;
+    if (["GET", "HEAD"].includes(request.method) && PUBLIC_LANGUAGE_PAGES.has(page + "/")) {
+      url.pathname += "/";
       return Response.redirect(url.toString(), 308);
     }
 
