@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from check_content import Audit, ROOT, parse, path_for, run_vale
-from content_rules import EMERGENCY, SITUATIONS, SUPPORT
+from content_rules import EMERGENCY, SITUATIONS, SUPPORT, SUPPORT_EMERGENCIES
 
 
 def read(lang, key):
@@ -81,6 +81,23 @@ class ContentTests(unittest.TestCase):
         page.select_one(".practical-first-step p").string = "Texto de prueba."
         self.check(page, "es", key)
         self.assertTrue({"Caution", "Emergency"} <= self.rules("error"))
+
+    def test_support_emergencies_are_present_and_visible(self):
+        for lang in ("en", "es"):
+            for anchor, message in SUPPORT_EMERGENCIES.items():
+                with self.subTest(lang=lang, anchor=anchor):
+                    self.audit = Audit(ROOT)
+                    page = read(lang, SUPPORT)
+                    self.check(page, lang, SUPPORT)
+                    self.assertNotIn("Emergency", self.rules("error"))
+                    node = next(p for p in page.find(id=anchor).select(".care-part > p")
+                                if message[lang] in p.get_text())
+                    if lang == "en":
+                        node.decompose()
+                    else:
+                        node["hidden"] = ""
+                    self.check(page, lang, SUPPORT)
+                    self.assertIn("Emergency", self.rules("error"))
 
     def test_wrong_handout(self):
         page = read("es", SUPPORT)

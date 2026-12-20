@@ -17,7 +17,7 @@ Does moving from abstract, evaluative repetitive thinking towards specific obser
    - The study involved repeated practice, not a single brief prompt.
 
 2. **Watkins et al. (2012)**. *Guided self-help concreteness training as an intervention for major depression in primary care: a Phase II randomized controlled trial.* Psychological Medicine. https://doi.org/10.1017/S0033291711002480
-   - Randomized trial involving 121 adults with major depression, comparing usual care, concreteness training plus usual care, and relaxation training plus usual care.
+   - The trial compared usual care with two additions to usual care, guided concreteness training and relaxation training. Of 121 adults, 105 met criteria for a current major depressive episode and 16 had subthreshold depression. This correction on 20 December 2026 follows the [inclusion criteria in the methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC3359637/).
    - Concrete-thinking training reduced rumination and overgeneralisation at post-treatment relative to relaxation training. Both active interventions improved depressive symptoms; this does not establish a unique depression benefit for concreteness training.
    - Clinical population and structured repeated intervention limit generalisation to everyday, single-use coping prompts.
 

@@ -1,5 +1,24 @@
 # Evidence review log
 
+## 20 December 2026 — Bilingual corrections and source checks
+
+The checks below used the papers, published guidance and available tables. AI assisted with comparison, wording and arithmetic. Independent clinical review remains open. This entry records the scope of the checks and provides a starting point for a reviewer.
+
+### Public changes
+
+- [US depression trial](https://doi.org/10.1038/s41562-026-02415-6). Check [secondary analysis H6 on PDF page 4](https://nocklab.fas.harvard.edu/sites/g/files/omnuum9586/files/2026-03/2026_Crowdsourcedmegastudy.pdf#page=4) against the [two items on page 13](https://nocklab.fas.harvard.edu/sites/g/files/omnuum9586/files/2026-03/2026_Crowdsourcedmegastudy.pdf#page=13). The trial randomised 7,505 adults and 5,824 completed the four-week follow-up. Only two of 12 interventions individually outperformed control for depressive symptoms at four weeks. The secondary readiness score combined importance and confidence (baseline α = .46). Its mean gain was slightly smaller across the intervention arms than in control (d = −0.05, reported p = .045). Neither a fall in each item nor an effect of the guide follows. Corrected the low-mood and selection pages in both languages.
+- [Emergency symptoms](https://www.cdc.gov/stroke/signs-symptoms/index.html) and [sudden confusion](https://www.nhs.uk/symptoms/confusion/). Direct readers to local emergency services for sudden speech problems, weakness on one side or sudden confusion in the relevant guide and supporter sections. See also [MedlinePlus](https://medlineplus.gov/ency/article/003205.htm), [MedlinePlus in Spanish](https://medlineplus.gov/spanish/ency/article/003205.htm) and the [CDC in Spanish](https://www.cdc.gov/stroke/es/signs-symptoms/signos-y-sintomas-de-accidente-cerebrovascular.html). Retain urgent help for other marked changes. The handouts follow the two Practical Support pages.
+- [Breathing pilot](https://pubmed.ncbi.nlm.nih.gov/42002307/). Distinguish the minute of breathing from five minutes between assessments. The reaction-time result limits what can be inferred about attention.
+- [McCarrick and colleagues](https://doi.org/10.1080/08870446.2025.2590072). Standard postponement had higher reported worry frequency than the version with an if–then plan. Combining arms showed no clear advantage over recording alone. The paper reports 265 enrolled and 79 excluded, leaving 186. Tables 2–3 list 37 + 39 + 42 + 66 = 184 and Table 3 identifies 184. Earlier log entries quote the authors’ 186. The discrepancy remains unresolved. Keep counts off the public page.
+- [Versluis and colleagues](https://pubmed.ncbi.nlm.nih.gov/26511764/). The [study flow in Figure 1](https://www.publicatie-online.nl/files/3015/1781/7008/15303_-_Versluis_BNW_ONL.pdf#page=25) resolves the earlier question. Of 361 completers, 10 were excluded, leaving 188 + 163 = 351 for analysis.
+- [IFRC 2025 guidelines](https://www.ifrc.org/document/ifrc-international-first-aid-resuscitation-and-education-guidelines-2025), printed pages 498–499. The guideline summarises eight trials at high risk of bias. Four reported reduced anxiety. PTSD and depression results were inconsistent. The separate review on repeated negative scrolling rated all five outcomes very low certainty.
+- [ODDESSI](https://doi.org/10.1016/S2215-0366%2826%2900229-4). Of 494 consenting participants, 399 recovered and had relapse data. Time to relapse showed no clear difference (HR 0.95, 95% CI 0.67–1.32). The secondary analyses had no adjustment for multiple comparisons. They concern a service model.
+- The [Watkins eligibility correction](../research/mind-wont-stop-concrete-thinking-2026-11-07.md) follows the methods. The September Stenzel citation below now includes Max Berg. Keep [Ball et al.](../evidence-records/2026-11-06-single-session-self-help-meta-analysis.md) as indirect background only. The public [48-trial review](https://doi.org/10.1017/S0033291726106618) is separate.
+
+### Independent review still open
+
+A reviewer can check the claims above directly against the measures, population, comparator, time point and harms in the original studies. Check both translations and the escalation advice separately, including the handouts. For the youth review, reconcile study identifiers and outcome coding before using a pooled estimate in public. Record the reviewer’s scope, date, disagreements and any corrections here if that review takes place.
+
 ## 18 December 2026 — Focused bilingual evidence additions
 
 Search and verification: Paper Search MCP (PubMed, OpenAlex) and LitSearch II (Crossref); recent indexing and publication dates were checked against accessible research records. This is an editorial evidence review, not an independent clinical assessment or formal GRADE evaluation.
@@ -143,7 +162,7 @@ Scope: focused web-based source check and gap search, not a systematic review, i
 - Interpretation: PFA principles are widely endorsed and practical, but outcome evidence is limited, heterogeneous and at generally high risk of bias. The site should use PFA as guidance for humane/practical principles, not claim it prevents PTSD or other later mental-health problems.
 
 ### My mind won’t stop — 2026 corrigendum
-- Original review: Stenzel KL, Keller J, Kirchner L, Rief W. *Efficacy of cognitive behavioral therapy in treating repetitive negative thinking, rumination, and worry — a transdiagnostic meta-analysis*. Psychological Medicine. 2025;55:e31. PMID: 39916353.
+- Original review: Stenzel KL, Keller J, Kirchner L, Rief W, Berg M. *Efficacy of cognitive behavioral therapy in treating repetitive negative thinking, rumination, and worry — a transdiagnostic meta-analysis*. Psychological Medicine. 2025;55:e31. PMID: 39916353.
 - Corrigendum: Psychological Medicine. 2026;56:e31. PMID: 41592808. DOI: 10.1017/S0033291726103304.
 - Decision: record the correction; no change to the public summary is required.
 - Reason: the corrigendum changed classification/subgroup estimates but did not overturn the overall conclusion that CBT interventions reduce repetitive negative thinking. The public page only states the overall moderate reduction and therefore remains defensible.
@@ -231,7 +250,7 @@ Scope: targeted follow-up to the five-route review. Public changes are limited t
 - Decision: add a cautious public evidence paragraph and reference. No change to gentle untimed breathing, no breath holds or mandatory timers. The study does not validate the site's exercise.
 
 ### My mind won’t stop — full-text check of postponement trial
-- McCarrick et al. (2025), DOI: 10.1080/08870446.2025.2590072; PMID: 41347618. Accessible full text reviewed via White Rose repository, extending the 8 October abstract-level review. Four-arm online randomized trial, 186 participants over 14 days; daily self-report measures and substantial missing observations limit interpretation.
+- McCarrick et al. (2025), DOI: 10.1080/08870446.2025.2590072; PMID: 41347618. Accessible full text reviewed via White Rose repository, extending the 8 October abstract-level review. Four-arm online randomized trial, 186 participants reported over 14 days (184 in Table 3, see the 20 December check); daily self-report measures and substantial missing observations limit interpretation.
 - Augmented if–then postponement reduced worry duration relative to standard postponement by approximately 15 minutes. This is not a demonstrated benefit over active control. Combined intervention arms did not significantly reduce worry duration versus active control. Sleep outcomes did not improve. Standard postponement increased reported worry frequency versus active control; do not conceal this adverse-direction result or describe it as established clinical harm.
 - Decision: explicitly describe the comparator, null results and increased-frequency finding in the public evidence note, and add the trial link. Keep the optional practical example and stop instruction unchanged; the site adaptation remains unvalidated.
 
