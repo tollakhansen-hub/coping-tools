@@ -37,6 +37,22 @@ class ContentTests(unittest.TestCase):
                              {"Coping.Choice", "Coping.Terms", "Coping.Promises"})
         self.assertFalse(any(path == "safe" for path, *_ in findings))
 
+    def test_promises_disclosure_and_staff_only_descriptions(self):
+        cases = {
+            "Promises": [
+                "This will help.", "This will cure your anxiety.", "These steps will prevent PTSD.",
+                "Te ayudarán.", "Esto evitará el TEPT.",
+            ],
+            "Choice": ["The person must tell you what happened.", "La persona debe contar lo ocurrido."],
+            "Audience": [
+                "Practical Support is only for healthcare professionals.",
+                "El apoyo práctico es solo para personal sanitario.",
+            ],
+        }
+        pages = {text: parse(f"<main><p>{text}</p></main>") for lines in cases.values() for text in lines}
+        self.assertEqual({(path, rule) for path, rule, *_ in run_vale(pages)},
+                         {(text, "Coping." + rule) for rule, lines in cases.items() for text in lines})
+
     def test_metadata_is_checked_without_scripts(self):
         soup = parse('<meta name="description" content="You will feel better.">'
                      '<main><script>These five tools</script><p>You can stop.</p></main>')
@@ -57,6 +73,14 @@ class ContentTests(unittest.TestCase):
         page.find("a", href=f"/{SUPPORT}/#{SITUATIONS[key]}")["href"] = "/practical-support/#overload"
         self.check(page, "en", key)
         self.assertTrue({"Caution", "Situation"} <= self.rules("error"))
+
+    def test_hidden_emergency_and_replaced_caution(self):
+        key = "feel-low-or-shut-down"
+        page = read("es", key)
+        page.select_one(".guide-emergency")["hidden"] = ""
+        page.select_one(".practical-first-step p").string = "Texto de prueba."
+        self.check(page, "es", key)
+        self.assertTrue({"Caution", "Emergency"} <= self.rules("error"))
 
     def test_wrong_handout(self):
         page = read("es", SUPPORT)

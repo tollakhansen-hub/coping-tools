@@ -1,0 +1,7 @@
+extends: existence
+message: "Check '%s'. Practical Support also includes family, friends and other everyday supporters."
+level: warning
+ignorecase: true
+tokens:
+  - 'practical support (?:is |is intended |is designed )?(?:only|just|exclusively) for (?:healthcare|health care|staff|clinicians|nurses|professionals|care staff|wards)'
+  - 'apoyo práctico (?:es |está pensado |está diseñado )?(?:solo|sólo|únicamente|exclusivamente) para (?:el |los |las )?(?:profesionales|personal|enfermeros|médicos)'

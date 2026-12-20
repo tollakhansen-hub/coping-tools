@@ -75,3 +75,19 @@ SOURCE_ALIASES = {
     "https://tdr.who.int/home/our-work/global-engagement/9789240003927": "https://www.who.int/publications/i/item/9789240003927",
     "https://www.who.int/es/publications/i/item/9789241548205": "https://www.who.int/publications/i/item/9789241548205",
 }
+
+# The first paragraph at the specified stage must precede the activity.
+CAUTIONS = {
+    "body-wont-settle": (1, {
+        "en": "Get medical advice for new, severe or unusual physical symptoms. If it could be an emergency, call local emergency services.",
+        "es": "Si los síntomas físicos son nuevos, intensos o inusuales, consulta con un profesional de la salud. Si puede ser una urgencia, llama a los servicios de emergencia de tu zona.",
+    }),
+    "feel-low-or-shut-down": (0, {
+        "en": "If you suddenly find it much harder to move, speak, eat or drink, seek urgent medical help.",
+        "es": "Si de repente te cuesta mucho más moverte, hablar, comer o beber, busca ayuda médica urgente.",
+    }),
+    "something-has-happened": (0, {
+        "en": "If you’re in immediate danger, get to safety if you can and call local emergency services.",
+        "es": "Si estás en peligro inmediato, ponte a salvo si puedes y llama a los servicios de emergencia de tu zona.",
+    }),
+}

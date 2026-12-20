@@ -3,10 +3,12 @@ message: "Check '%s' against the evidence. Avoid promising an individual result.
 level: warning
 ignorecase: true
 tokens:
-  - 'will (?:definitely |always )?(?:help you|make you feel better|calm you down|stop your (?:thoughts|anxiety)|relieve (?:your )?(?:anxiety|distress))'
+  - 'will (?:definitely |always )?(?:help(?: you)?|make you feel better|calm you down|stop your (?:thoughts|anxiety)|relieve (?:your )?(?:anxiety|distress))'
   - '(?:guarantee[sd]?|promises?) (?:you |a |to )?(?:relief|results?|work|recovery)'
   - '(?:clinically |scientifically )?proven to (?:work|cure|prevent|treat|reduce)'
   - 'you (?:will|are sure to) feel (?:better|calmer)'
-  - 'te (?:ayudará|calmará|sentirás mejor|sentirás más tranquilo|sentirás más tranquila)'
+  - 'te (?:ayudarán?|calmarán?|sentirás mejor|sentirás más tranquilo|sentirás más tranquila)'
   - '(?:garantiza(?:n|mos)? (?:el |los |tu )?(?:alivio|resultados|recuperación)|alivio garantizado)'
   - '(?:está|se ha) (?:clínicamente )?demostrado que (?:funciona|cura|previene|reduce)'
+  - 'will (?:always |definitely )?(?:cure|prevent|eliminate|stop|treat|resolve|reduce) (?:your |the )?(?:PTSD|post-traumatic stress|anxiety|depression|distress|panic|rumination|worry|symptoms)'
+  - '(?:evitará|curará|eliminará|reducirá|prevendrá)n? (?:el |la |los |tu |tus )?(?:TEPT|estrés postraumático|ansiedad|depresión|angustia|pánico|rumiación|síntomas)'

@@ -7,3 +7,5 @@ tokens:
   - '(?<!not )(?:make|force|require|insist that) (?:them|the person|they) (?:to )?(?:talk|describe|explain|participate|complete|tell|share|finish|relive|recount)'
   - '(?<!no )(?<!si )(?:debes|tienes que|necesitas) (?:terminar|completar|hablar de|describir|contar|explicar lo que pasó)'
   - '(?<!no )(?:obliga|presiona|fuerza) (?:a la persona |a alguien )?a (?:hablar|explicar|contar|participar|terminar)'
+  - '(?:the person|they) (?:must|has to|have to|needs? to) (?:talk|explain|share|tell|recount|describe|participate)'
+  - 'la persona (?:debe|tiene que|necesita) (?:hablar|contar|explicar|describir|participar)'

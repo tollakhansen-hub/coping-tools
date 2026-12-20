@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 
 from content_rules import (
-    ANCHORS, EMERGENCY, HOME_EMERGENCY, ORIGIN, PREFIX, SITUATIONS, SOURCE_ALIASES, SUPPORT,
+    ANCHORS, CAUTIONS, EMERGENCY, HOME_EMERGENCY, ORIGIN, PREFIX, SITUATIONS, SOURCE_ALIASES, SUPPORT,
 )
 
 HERE = Path(__file__).resolve().parent
@@ -171,15 +171,14 @@ class Audit:
                 or any(not words(t.select_one(".tool-title")) or not blocks(t, "p, li") for t in sections)):
             self.report(path, "Stages", "Expected three populated steps, starting with the next minute", error=True)
         if (blocks(main, ".guide-support .guide-emergency") != [EMERGENCY[lang]]
+                or main.select_one(".guide-support[hidden], .guide-emergency[hidden], [hidden] .guide-emergency")
                 or not blocks(main, ".guide-support .urgent-note:not(.guide-emergency)")):
             self.report(path, "Emergency", "Missing support or changed emergency wording. Check content_rules.py", error=True)
-        if key in {"body-wont-settle", "something-has-happened"}:
-            index = 1 if key == "body-wont-settle" else 0
+        if key in CAUTIONS:
+            index, caution = CAUTIONS[key]
             note = sections[index].select_one("p, li") if len(sections) > index else None
-            if not note or "guide-caution" not in note.get("class", []) or not words(note):
-                self.report(path, "Caution", "Expected the caution ahead of the relevant exercise", error=True)
-        if key == "feel-low-or-shut-down" and safety not in words(main.select_one(".practical-first-step p")):
-            self.report(path, "Caution", "Check the urgent medical advice before the first activity", error=True)
+            if words(note) != caution[lang] or note.has_attr("hidden"):
+                self.report(path, "Caution", "Check the reviewed caution before the activity in content_rules.py", error=True)
         if safety not in " ".join(blocks(main, ".tool-section p, .tool-section li")):
             self.report(path, "Safety", f"Review changed guidance and its supporter version — {safety}")
         if limit not in words(main.select_one(".evidence-lead")):
@@ -222,6 +221,12 @@ class Audit:
         except ValueError:
             self.report(path, "Evidence", "Invalid structured data", error=True)
             return
+        if key in SITUATIONS:
+            for d in records:
+                if isinstance(d, dict) and d.get("@type") in ("WebPage", "Article"):
+                    field = "name" if d["@type"] == "WebPage" else "headline"
+                    if d.get(field) != words(page.main.h1):
+                        self.report(path, "GuideName", f"Structured {field} differs from the guide heading")
         citations = {url for d in records if isinstance(d, dict) for url in d.get("citation", [])}
         for diff, problem in [(refs - citations, "absent from metadata"), (citations - refs, "absent from page")]:
             if diff:
