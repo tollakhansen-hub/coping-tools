@@ -17,15 +17,35 @@ concurrency:
 
 jobs:
   verify-pdfs:
-    name: Check Practical Support PDFs
+    name: Check bilingual content and PDFs
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install content dependencies
-        run: python -m pip install -r tools/content/requirements.txt
+        run: python -m pip install -r tools/content/requirements.txt playwright==1.62.0
+      - name: Install checksum-verified Vale 3.32.0
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_Linux_64-bit.tar.gz -o vale.tgz
+          echo "2ef171fe912ba94b3d0c41460920140484704c78d5fcb21207b7279938124252  vale.tgz" | sha256sum -c -
+          mkdir vale-bin
+          tar -xzf vale.tgz -C vale-bin vale
+          echo "$RUNNER_TEMP/vale-bin" >> "$GITHUB_PATH"
+      - name: Test the editorial rules
+        run: python -m unittest discover -s tools/content -p 'test_*.py'
+      - name: Check public pages in both languages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python tools/content/check_content.py --base "$BASE_SHA"
+      - name: Compare Save PDF downloads with all ten guide pages
+        run: python tools/content/check_guide_pdfs.py
       - name: Compare downloads with both Practical Support pages
         run: python tools/content/check-companion-pdfs.py
 

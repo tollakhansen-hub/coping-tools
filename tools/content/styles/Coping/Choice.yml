@@ -1,0 +1,9 @@
+extends: existence
+message: "Review '%s' for pressure to act or disclose. Compare the guide and the corresponding Practical Support situation."
+level: warning
+ignorecase: true
+tokens:
+  - '(?<!if )you (?:must|have to|need to) (?:finish|complete|talk about|describe|recount|explain what happened|tell someone what happened)'
+  - '(?<!not )(?:make|force|require|insist that) (?:them|the person|they) (?:to )?(?:talk|describe|explain|participate|complete|tell|share|finish|relive|recount)'
+  - '(?<!no )(?<!si )(?:debes|tienes que|necesitas) (?:terminar|completar|hablar de|describir|contar|explicar lo que pasó)'
+  - '(?<!no )(?:obliga|presiona|fuerza) (?:a la persona |a alguien )?a (?:hablar|explicar|contar|participar|terminar)'
