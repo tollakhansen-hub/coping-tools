@@ -16,6 +16,7 @@ from bs4 import BeautifulSoup
 
 from content_rules import (
     ANCHORS, CAUTIONS, EMERGENCY, HOME_EMERGENCY, ORIGIN, PREFIX, SITUATIONS, SOURCE_ALIASES, SUPPORT,
+    SUPPORT_EMERGENCIES,
 )
 
 HERE = Path(__file__).resolve().parent
@@ -206,6 +207,11 @@ class Audit:
             # One invitation followed by five sections, ending with choice and safety.
             if len(parts) != 6 or any(not blocks(t, "p, li") for t in parts):
                 self.report(path, "Situation", f"Missing content in #{anchor}", error=True)
+            if anchor in SUPPORT_EMERGENCIES:
+                required = SUPPORT_EMERGENCIES[anchor][lang]
+                if not any(required in words(p) and not p.has_attr("hidden") and not p.find_parent(hidden=True)
+                           for p in section.select(".care-part > p")):
+                    self.report(path, "Emergency", f"Review emergency wording in #{anchor} and its handout", error=True)
             cue = ANCHORS[lang][key][3]
             if not parts or cue not in words(parts[-1]) or len(parts[-1].select("p")) < 2:
                 self.report(path, "Choice", f"Review choice, safety and evidence note for #{anchor} — {cue}")
