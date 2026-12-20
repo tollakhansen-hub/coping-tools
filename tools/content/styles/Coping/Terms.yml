@@ -1,0 +1,9 @@
+extends: existence
+message: "Check '%s'. Use guides or guías for the five resources and keep the site's role clear."
+level: warning
+ignorecase: true
+tokens:
+  - '(?:our|these|all|the) five (?:coping )?(?:tools|treatments|therapies)'
+  - '(?:las|estas|nuestras) cinco (?:herramientas|terapias|intervenciones)'
+  - '(?:this (?:guide|site)|coping\.tools) (?:provides|offers|is a form of|replaces) (?:a |professional )?(?:therapy|treatment|medical care|crisis support|diagnosis)'
+  - '(?:esta guía|este sitio|coping\.tools) (?:ofrece|proporciona|sustituye) (?:un |una |la |el )?(?:terapia|tratamiento|atención médica|diagnóstico|atención de urgencia)'
