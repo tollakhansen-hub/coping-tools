@@ -1,7 +1,24 @@
+# Search and user-triggered assistants may read the site.
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Model-training crawlers are not allowed.
 User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
 Disallow: /
 
 User-agent: *
