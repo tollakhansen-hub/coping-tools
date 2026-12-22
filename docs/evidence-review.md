@@ -263,3 +263,13 @@ Scope: targeted follow-up to the five-route review. Public changes are limited t
 - Overwhelm: retain the distinction between prospective-memory support and untested emotional-overwhelm effects. No new tool.
 - Low mood: the 105-trial review and brief action-planning qualification are already incorporated. No stronger efficacy claim.
 - Event: the contradictory PFA trial is already incorporated. The October media-trauma measurement review does not test whether closing a feed reduces distress. No new efficacy claim.
+
+## 22 December 2026 — therapist-supported worry postponement trial
+
+Scope: one targeted check of the worry postponement note in My mind won't stop, using PubMed. Epistemonikos blocked automated access and the Cochrane Library could not be searched directly, so this is not a complete search. The public evidence review date is unchanged.
+
+- Krzikalla et al. (2024), DOI: 10.32872/cpe.12741; PMID: 39119056; PMCID: PMC11303915. Full text reviewed, without the supplementary materials. Randomised waiting-list trial, 82 participants: 47 with generalised anxiety disorder (GAD) and 35 with hypochondriasis. Two therapist sessions (90 and 60 minutes) one week apart, with a metacognitive rationale.
+- Worry after treatment was lower than on the waiting list in the GAD group (p = .004; d = 0.82, 95% CI 0.17 to 1.47). There was no difference in the hypochondriasis group (p = .863) or across both groups together (p = .054). Four-week follow-up compared the treated group only with its own starting point.
+- Limits: small groups, no active control, self-report outcomes, and a baseline imbalance in worry in the hypochondriasis group. The paper describes an earlier dissertation in people with GAD (Tallon, 2019) that found no effect compared with control conditions; that source was not read.
+- Decision: add two sentences and the reference to the public evidence note (EN/ES). No change to the guide steps. The study does not test the unsupported exercise on the site.
+- Also seen: the 2024 meta-analysis (DOI: 10.1007/s41811-023-00193-x) appears to give d = 0.313 for worry duration in its abstract and d = 0.358 in its results. This comes from an automated extract, not a direct reading. The public note quotes no figure and is unaffected.
