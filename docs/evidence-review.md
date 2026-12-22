@@ -285,3 +285,6 @@ Scope: 14 research papers behind the main claims, using PubMed. Six were checked
 - ODDESSI (PMID: 42648300): a correction exists (DOI: 10.1016/S2215-0366(26)00298-1). Its content has not been read. Open item.
 - Seen, not added: a 2026 study in nine Swedish wards (PMID: 41630556) found no significant reductions with partial Safewards implementation; a 2022 Cochrane review of shared decision-making (PMID: 36367232) rated most evidence low or very low certainty.
 - Guidance: NICE NG197, SAMHSA and the Norwegian page on patient care fit the page. WHO community services, NICE NG222 and Te Pou only partly readable. NICE CG113, NHS Scotland and two Australian standards could not be opened.
+- Walking (2024), DOI: 10.2196/48355; PMID: 39045858, abstract: 75 randomised trials. Versus inactive controls, depressive symptoms SMD -0.59 (44 trials) and anxiety SMD -0.45 (26 trials), with high heterogeneity; no clear difference from active controls. Added as indirect support.
+- Music therapy for depression, Cochrane (2017), DOI: 10.1002/14651858.CD004517.pub3; PMID: 29144545, abstract: nine studies, 421 participants; short-term benefit when added to usual care, no clear benefit for quality of life. Added as indirect support.
+- Seen, not added: nature prescriptions (PMID: 37019572) and peer support (PMID: 36066104; small effects, modest study quality).
