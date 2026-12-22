@@ -6,3 +6,9 @@
 
 https://:version.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
+
+/pdf/practical-support-*
+  Link: <https://coping.tools/practical-support/>; rel="canonical"
+
+/es/pdf/es-practical-support-*
+  Link: <https://coping.tools/es/practical-support/>; rel="canonical"
