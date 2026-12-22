@@ -273,3 +273,18 @@ Scope: one targeted check of the worry postponement note in My mind won't stop, 
 - Limits: small groups, no active control, self-report outcomes, and a baseline imbalance in worry in the hypochondriasis group. The paper describes an earlier dissertation in people with GAD (Tallon, 2019) that found no effect compared with control conditions; that source was not read.
 - Decision: add two sentences and the reference to the public evidence note (EN/ES). No change to the guide steps. The study does not test the unsupported exercise on the site.
 - Also seen: the 2024 meta-analysis (DOI: 10.1007/s41811-023-00193-x) appears to give d = 0.313 for worry duration in its abstract and d = 0.358 in its results. This comes from an automated extract, not a direct reading. The public note quotes no figure and is unaffected.
+
+## 22 December 2026 — Practical Support research check
+
+Scope: 14 research papers behind the main claims, using PubMed. Six were checked by searching their full text for the claims made on the page; the others from abstracts. PubMed was also searched for contradicting evidence. OpenAlex was not used. No wrong figures found. The public review date is unchanged because several guidance pages could not be opened.
+
+- Devilly et al. (2026), PMID: 42561812, abstract: no group differences on distress measures at two weeks; higher initial distress was followed by greater trauma symptoms only in the group that received psychological first aid. Added to the page.
+- Du et al., Cochrane (2017), DOI: 10.1002/14651858.CD009922.pub2; PMID: 28368091, abstract: no randomised trials of de-escalation for psychosis-induced aggression or agitation. Added.
+- Molyneaux et al. (2019), DOI: 10.1192/bjo.2019.28; PMID: 31530302, abstract: five randomised trials, compulsory admissions RR 0.75 (95% CI 0.61 to 0.93); no clear effect on voluntary or combined admissions. Added, with the CRIMSON trial (PMID: 23537606; OR 0.90, 95% CI 0.58 to 1.39) as contrary evidence.
+- Safewards review (PMID: 34773348): the 2023 correction (DOI: 10.1111/inm.13153) was read through Wiley Scholar Gateway. It reclassifies one study from moderate to low risk of bias and clarifies methods. No change to the page.
+- ODDESSI (PMID: 42648300): a correction exists (DOI: 10.1016/S2215-0366(26)00298-1). Its content has not been read. Open item.
+- Seen, not added: a 2026 study in nine Swedish wards (PMID: 41630556) found no significant reductions with partial Safewards implementation; a 2022 Cochrane review of shared decision-making (PMID: 36367232) rated most evidence low or very low certainty.
+- Guidance: NICE NG197, SAMHSA and the Norwegian page on patient care fit the page. WHO community services, NICE NG222 and Te Pou only partly readable. NICE CG113, NHS Scotland and two Australian standards could not be opened.
+- Walking (2024), DOI: 10.2196/48355; PMID: 39045858, abstract: 75 randomised trials. Versus inactive controls, depressive symptoms SMD -0.59 (44 trials) and anxiety SMD -0.45 (26 trials), with high heterogeneity; no clear difference from active controls. Added as indirect support.
+- Music therapy for depression, Cochrane (2017), DOI: 10.1002/14651858.CD004517.pub3; PMID: 29144545, abstract: nine studies, 421 participants; short-term benefit when added to usual care, no clear benefit for quality of life. Added as indirect support.
+- Seen, not added: nature prescriptions (PMID: 37019572) and peer support (PMID: 36066104; small effects, modest study quality).
