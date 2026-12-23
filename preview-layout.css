@@ -579,8 +579,11 @@
   .shell > .back { display: inline-flex; align-items: center; min-block-size: 44px; margin-block: -10px 14px; }
   .footer-links { gap: 0 20px; margin-block-end: 14px; }
   .footer-links a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  .related-links { gap: 0 20px; margin-block: .1rem 0; }
+  .related-links a { display: inline-flex; align-items: center; min-block-size: 44px; }
 }
 @media screen and (max-width: 600px) {
+  .related-links { flex-direction: column; }
   footer .copyright .footer-meta { display: inline; }
   footer .copyright .footer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .45rem; }
   footer .copyright .footer-contact a { display: inline-flex; align-items: center; min-block-size: 44px; }
