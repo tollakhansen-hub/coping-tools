@@ -288,3 +288,12 @@ Scope: 14 research papers behind the main claims, using PubMed. Six were checked
 - Walking (2024), DOI: 10.2196/48355; PMID: 39045858, abstract: 75 randomised trials. Versus inactive controls, depressive symptoms SMD -0.59 (44 trials) and anxiety SMD -0.45 (26 trials), with high heterogeneity; no clear difference from active controls. Added as indirect support.
 - Music therapy for depression, Cochrane (2017), DOI: 10.1002/14651858.CD004517.pub3; PMID: 29144545, abstract: nine studies, 421 participants; short-term benefit when added to usual care, no clear benefit for quality of life. Added as indirect support.
 - Seen, not added: nature prescriptions (PMID: 37019572) and peer support (PMID: 36066104; small effects, modest study quality).
+
+## 23 December 2026 — note for people worried about someone close to them
+
+Scope: targeted PubMed search before adding a short homepage note. Abstracts only. No study found of people using these guides together.
+
+- Family cohesion and depression (2024), DOI: 10.1016/j.jad.2024.03.138; PMID: 38554880: 71 studies, r = -0.31. An association, not evidence that offering support reduces depression.
+- Mental Health First Aid, Cochrane (2023), DOI: 10.1002/14651858.CD013127.pub2; PMID: 37606172: training may have little to no effect on people's mental health at six to 12 months; the evidence is very uncertain. No published data found on adverse effects.
+- Mental Health First Aid (2018), DOI: 10.1371/journal.pone.0197102; PMID: 29851974: small increase in the amount of help given; changes in its quality unclear.
+- Decision: the note offers company and choice, makes no claim of benefit and adds no helping technique. Urgent help stays further down the same page.
