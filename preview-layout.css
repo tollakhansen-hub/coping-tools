@@ -29,6 +29,8 @@
 }
 .preview-guides h1 { font-family: "Literata", Georgia, serif; font-weight: 650; font-size: clamp(1.65rem, 4.2vw, 2.55rem); line-height: 1.2; max-width: 26ch; }
 .preview-support h2 { font-size: clamp(1.36rem, 3.1vw, 1.75rem); line-height: 1.25; }
+.preview-guides #close-to-you { margin: 1.25rem 0 0; font-size: 1.15rem; line-height: 1.4; }
+.care-preview #what-practical-support-can-mean { margin: 1.5rem 0 0; font-size: 1.14rem; line-height: 1.25; }
 .preview-guide-hint { margin: .35rem 0 .35rem; max-width: 50ch; font-size: 1rem; color: #414a43; }
 .preview-guide-list { list-style: none; padding: 0; margin: 0 0 .25rem; }
 .preview-guide-list li { margin: 0; border-block-end: 1px solid var(--line); }
