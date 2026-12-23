@@ -556,3 +556,18 @@
   html[lang="es"] .care-preview[data-print-mode="all"] .care-part { break-inside: auto; page-break-inside: auto; margin-top: 3pt; }
   html[lang="es"] .care-preview[data-print-mode="all"] .care-part p { margin-bottom: 2pt; }
 }
+
+/* Reading size and tap area. Screen only, so print and PDF layouts stay as they are. */
+@media screen {
+  .home-page .preview-help .urgent,
+  .tool-page .guide-support p.urgent-note { font-size: 1rem; }
+  .care-preview .org-section h2 { font-size: 1.14rem; }
+  .shell > .back { display: inline-flex; align-items: center; min-block-size: 44px; margin-block: -10px 14px; }
+  .footer-links { gap: 0 20px; margin-block-end: 14px; }
+  .footer-links a { display: inline-flex; align-items: center; min-block-size: 44px; }
+}
+@media screen and (max-width: 600px) {
+  footer .copyright .footer-meta { display: inline; }
+  footer .copyright .footer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .45rem; }
+  footer .copyright .footer-contact a { display: inline-flex; align-items: center; min-block-size: 44px; }
+}
