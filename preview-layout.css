@@ -557,6 +557,20 @@
   html[lang="es"] .care-preview[data-print-mode="all"] .care-part p { margin-bottom: 2pt; }
 }
 
+/* Homepage print: keep urgent help together and on the first page. Spacing only; text sizes stay the same. */
+@media print {
+  .home-page .preview-emergency { break-inside: avoid; page-break-inside: avoid; }
+  .home-page .preview-emergency h3 { margin-block-start: 8pt; }
+  .home-page .preview-help h2 { margin-block-start: 8pt; }
+  .home-page .preview-guide-link, .home-page .preview-chooser { min-block-size: 0; padding-block: 3pt; }
+  .home-page .preview-urgent-inline { min-block-size: 0; margin-block: 0 3pt; }
+  .home-page .preview-start { gap: 8pt; }
+  .home-page #close-to-you, .home-page .preview-support h2 { margin-block-start: 6pt; }
+  .home-page .preview-support { padding-block-start: 0; }
+  .home-page .preview-support h2 .preview-support-link { min-block-size: 0; }
+  .home-page .preview-support-description { max-inline-size: none; }
+}
+
 /* Reading size and tap area. Screen only, so print and PDF layouts stay as they are. */
 @media screen {
   .home-page .preview-help .urgent,
@@ -565,8 +579,11 @@
   .shell > .back { display: inline-flex; align-items: center; min-block-size: 44px; margin-block: -10px 14px; }
   .footer-links { gap: 0 20px; margin-block-end: 14px; }
   .footer-links a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  .related-links { gap: 0 20px; margin-block: .1rem 0; }
+  .related-links a { display: inline-flex; align-items: center; min-block-size: 44px; }
 }
 @media screen and (max-width: 600px) {
+  .related-links { flex-direction: column; }
   footer .copyright .footer-meta { display: inline; }
   footer .copyright .footer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .45rem; }
   footer .copyright .footer-contact a { display: inline-flex; align-items: center; min-block-size: 44px; }
