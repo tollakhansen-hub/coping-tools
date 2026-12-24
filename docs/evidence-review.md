@@ -297,3 +297,15 @@ Scope: targeted PubMed search before adding a short homepage note. Abstracts onl
 - Mental Health First Aid, Cochrane (2023), DOI: 10.1002/14651858.CD013127.pub2; PMID: 37606172: training may have little to no effect on people's mental health at six to 12 months; the evidence is very uncertain. No published data found on adverse effects.
 - Mental Health First Aid (2018), DOI: 10.1371/journal.pone.0197102; PMID: 29851974: small increase in the amount of help given; changes in its quality unclear.
 - Decision: the note offers company and choice, makes no claim of benefit and adds no helping technique. Urgent help stays further down the same page.
+
+## 24 December 2026 — Safety and help-seeking wording against current guidance
+
+Scope: the five guides and Practical Support read in English for missing safety or help-seeking advice, then matching Spanish edits. AI-assisted. Guidance pages were read as extracts or automated summaries, PubMed papers as abstracts. Not a full evidence review; evidence review dates unchanged. No independent clinical or native-speaker review yet.
+
+- Asking about suicide (Practical Support): NHS England, Staying safe from suicide (2025), for mental health practitioners: open, sensitive questions, a shared safety plan, no risk scales or risk labels. It warns against closed or leading questions, so the page says "calmly and openly". DeCou and Schumann (2018), DOI: 10.1111/sltb.12368; PMID: 28678380, abstract: 13 studies, no significant iatrogenic effect. Limits: mostly screening or assessment studies, and no significant effect is not proof of no effect. WHO questions and answers on suicide: do not leave a person in immediate danger alone.
+- Seen, not added: Nuij et al. (2021), DOI: 10.1192/bjp.2021.50; PMID: 35048835, abstract: safety planning, six studies, 3,536 participants, suicidal behaviour RR 0.57 (95% CI 0.41 to 0.80), no effect on ideation.
+- Helper's safety (Practical Support): WHO Psychological first aid guide (2011), pages 12, 18 to 19 and 37 to 40, from an extract.
+- Medicine-related restlessness (My body won't settle): MHRA learning module on antipsychotics; NHS page on stopping antidepressants. JAMA Network Open (2024), DOI: 10.1001/jamanetworkopen.2024.1527, abstract, gives 14% to 35% of patients on antipsychotics; not quoted on the page. A systematic review (2021), DOI: 10.2147/NDT.S337785, found no reliable link with suicidal behaviour, so no such link is stated.
+- Two weeks (I feel low or shut down): NHS page on low mood.
+- Early care after assault (Something has happened): WHO indicator on post-rape care, 72 hours for HIV prevention and 120 hours for emergency contraception. Placed under "Separate now from later" so the first step is not longer.
+- Seen, not added: Ensari et al. (2015), DOI: 10.1002/da.22370, abstract: one bout of exercise, 36 trials, small reduction in state anxiety (g = 0.16). A movement option in My body won't settle remains optional.
