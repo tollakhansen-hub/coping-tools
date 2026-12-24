@@ -101,7 +101,11 @@ def build_pdf(path, page, sections, language, date_text, url):
         </body>
         </html>
     """
-    HTML(string=document, base_url=FONT_DIR.as_uri() + "/").write_pdf(path, pdf_tags=True)
+    base_url = FONT_DIR.as_uri() + "/"
+    if not combined and len(HTML(string=document, base_url=base_url).render().pages) > 2:
+        # Avoid a nearly empty middle page when a situation runs just past page one.
+        document = document.replace('class="safety break-before"', 'class="safety"')
+    HTML(string=document, base_url=base_url).write_pdf(path, pdf_tags=True)
 
 
 def main():
