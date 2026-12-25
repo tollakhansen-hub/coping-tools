@@ -309,3 +309,9 @@ Scope: the five guides and Practical Support read in English for missing safety 
 - Two weeks (I feel low or shut down): NHS page on low mood.
 - Early care after assault (Something has happened): WHO indicator on post-rape care, 72 hours for HIV prevention and 120 hours for emergency contraception. Placed under "Separate now from later" so the first step is not longer.
 - Seen, not added: Ensari et al. (2015), DOI: 10.1002/da.22370, abstract: one bout of exercise, 36 trials, small reduction in state anxiety (g = 0.16). A movement option in My body won't settle remains optional.
+
+## 25 December 2026 — Psychological first aid trial wording
+
+Scope: one sentence in the evidence note of Something has happened, EN and ES. AI-assisted. Not an evidence review; evidence review dates unchanged. No fluent Spanish read yet.
+
+- Devilly et al. (2026), DOI: 10.1016/j.brat.2026.105124; PMID: 42561812, abstract only: "Caution is warranted in its continued implementation". The page said the authors advise against routine use until there is evidence from real situations. The abstract does not say that, and the full text was not available to check. The sentence now says they urge caution about continued use.
