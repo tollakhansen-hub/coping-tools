@@ -315,3 +315,12 @@ Scope: the five guides and Practical Support read in English for missing safety 
 Scope: one sentence in the evidence note of Something has happened, EN and ES. AI-assisted. Not an evidence review; evidence review dates unchanged. No fluent Spanish read yet.
 
 - Devilly et al. (2026), DOI: 10.1016/j.brat.2026.105124; PMID: 42561812, abstract only: "Caution is warranted in its continued implementation". The page said the authors advise against routine use until there is evidence from real situations. The abstract does not say that, and the full text was not available to check. The sentence now says they urge caution about continued use.
+
+## 25 December 2026 — Order and signposting in three guides
+
+Scope: editorial only, EN and ES. AI-assisted. No new evidence, no exercise added or removed; evidence review dates unchanged. Not tested with readers. No fluent Spanish read yet.
+
+- Something has happened: a lead-in before the first suggestions. The reminder to pause stays above them, as decided on 19 December.
+- My mind won't stop: the optional if–then example now follows the choice of time. Its wording is unchanged. It is still an untested adaptation, not the plan used by McCarrick et al. (2025).
+- There's too much at once: one repeated instruction to choose was removed. The three options are unchanged.
+- Considered, not done: a heading for the sentence about moving somewhere quieter in My body won't settle. It would look like a third exercise, and that guide's evidence notes do not cover it.
