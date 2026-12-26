@@ -335,10 +335,11 @@ Scope: signposting only, homepage, EN and ES. AI-assisted. Evidence review dates
 
 ## 26 December 2026 — What practical support means
 
-Scope: one definition in Practical Support, EN and ES, and the search title of I feel low or shut down. AI-assisted. Not an evidence review; evidence review dates unchanged. No fluent Spanish read yet.
+Scope: one definition and one sentence on psychological first aid in Practical Support, EN and ES, and the search title of I feel low or shut down. AI-assisted. Not an evidence review; evidence review dates unchanged. No fluent Spanish read yet.
 
 - Wang et al. (2017), DOI: 10.1007/s00127-017-1446-1; PMID: 29080941, passages on its five domains read in the PMC full text: puts instrumental (or tangible) support under resources, and companionship, love and emotional support under a separate emotional domain. Limits: concerns perceived support from social relationships, not professional care; one database.
 - García-Torres et al. (2017), DOI: 10.1016/j.aipprr.2017.02.004, read through a summarising page reader, not checked directly: describes instrumental support as practical, tangible help; practical/instrumental and companionship are separate factors. Limits: non-probability sample, 350 adults in the second phase, Mexico City area.
 - The page previously listed offering company as a form of practical support, without a source. It now says company can be combined with it. "Changing something nearby" is our example, not taken from either source.
+- Devilly et al. (2026), DOI: 10.1016/j.brat.2026.105124: the sentence corrected in Something has happened on 25 December was still in Practical Support. It now uses the same wording as that guide. The abstract was not rechecked today.
 - Neither source tests whether practical support helps, so no benefit is stated.
 - Search title: based on a small number of Search Console queries, not on evidence about the guide.
