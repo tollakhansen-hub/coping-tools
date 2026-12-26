@@ -324,3 +324,11 @@ Scope: editorial only, EN and ES. AI-assisted. No new evidence, no exercise adde
 - My mind won't stop: the optional if–then example now follows the choice of time. Its wording is unchanged. It is still an untested adaptation, not the plan used by McCarrick et al. (2025).
 - There's too much at once: one repeated instruction to choose was removed. The three options are unchanged.
 - Considered, not done: a heading for the sentence about moving somewhere quieter in My body won't settle. It would look like a third exercise, and that guide's evidence notes do not cover it.
+
+## 26 December 2026 — Helpline directory link on the homepage
+
+Scope: signposting only, homepage, EN and ES. AI-assisted. Evidence review dates unchanged. No fluent Spanish read yet.
+
+- Find A Helpline (findahelpline.com, run by ThroughLine): its own pages say people do not have to be suicidal or in a severe situation to contact a helpline, and describe phone, text and chat services by country. The International Association for Suicide Prevention links to it as a partner.
+- Limits: not every country is listed. The listings were not checked by coping.tools. No evidence was reviewed on whether linking to a directory improves outcomes, so no benefit is stated.
+- Its terms of use (9 July 2025) do not allow embedding without permission, so this is a plain link.
