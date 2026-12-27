@@ -50,6 +50,7 @@ PRINT_STYLES = """
     .single-situation .situation h3 { margin: 5pt 0 3pt; }
     .single-situation .intro p,
     .single-situation .situation p { margin-bottom: 4pt; }
+    .single-situation .situation p { break-inside: avoid; }
     .safety { margin-top: 16pt; }
     .version { margin-top: 15pt; font-size: 9.5pt; color: #4f554f; }
 """
