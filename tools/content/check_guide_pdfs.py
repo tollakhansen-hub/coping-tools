@@ -23,7 +23,7 @@ def pdf_words(filename, lang, route, title):
     for page in reader.pages:
         text = page.extract_text().strip()
         # Remove the repeated site credit only after checking the route on each page.
-        footer = r"\s*© 2026 Tollakur Hansen\s*\|\s*coping\.tools" + re.escape(route) + "$"
+        footer = r"\s*© 2027 Tollakur Hansen\s*\|\s*coping\.tools" + re.escape(route) + "$"
         text, count = re.subn(footer, "", text)
         if not count:
             raise ValueError("Missing or incorrect PDF footer")
